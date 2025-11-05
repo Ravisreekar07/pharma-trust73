@@ -1,4 +1,7 @@
+
+'use client';
 import type { ReactNode } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   SidebarProvider,
   Sidebar,
@@ -22,8 +25,17 @@ import AuthGuard from '@/components/auth-guard';
 import { Logo } from '@/components/logo';
 import { UserNav } from '@/components/dashboard/user-nav';
 import { Button } from '@/components/ui/button';
+import { useAuth } from '@/hooks/use-auth';
 
 function DashboardSidebar() {
+  const { logout } = useAuth();
+  const router = useRouter();
+
+  const handleLogout = () => {
+    logout();
+    router.push('/login');
+  };
+
   return (
     <Sidebar>
       <SidebarHeader>
@@ -38,13 +50,13 @@ function DashboardSidebar() {
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton href="#" tooltip="Shipments">
+            <SidebarMenuButton href="/dashboard/shipments" tooltip="Shipments">
               <Truck />
               <span>Shipments</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton href="#" tooltip="Inventory">
+            <SidebarMenuButton href="/dashboard/inventory" tooltip="Inventory">
               <Package />
               <span>Inventory</span>
             </SidebarMenuButton>
@@ -60,7 +72,7 @@ function DashboardSidebar() {
                 </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-                <SidebarMenuButton href="/login" tooltip="Logout">
+                <SidebarMenuButton onClick={handleLogout} tooltip="Logout">
                 <LogOut />
                 <span>Logout</span>
                 </SidebarMenuButton>
