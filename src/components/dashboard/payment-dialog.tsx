@@ -1,3 +1,4 @@
+
 'use client';
 import { useState, useRef, useEffect } from 'react';
 import {
@@ -11,9 +12,10 @@ import {
 import { Button } from '@/components/ui/button';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
-import { CreditCard, Landmark, Scan, Truck, Loader2, Camera, QrCode } from 'lucide-react';
+import { CreditCard, Landmark, Scan, Truck, Loader2, Camera, QrCode, AtSign } from 'lucide-react';
 import type { NeededSupply, PaymentMethod } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
+import { Input } from '../ui/input';
 
 interface PaymentDialogProps {
   supply: NeededSupply;
@@ -28,6 +30,7 @@ const paymentOptions: {
   icon: React.ReactNode;
 }[] = [
   { value: 'Scan & Pay', label: 'Scan & Pay', icon: <Scan className="h-5 w-5" /> },
+  { value: 'UPI', label: 'UPI', icon: <AtSign className="h-5 w-5" /> },
   { value: 'Net Banking', label: 'Net Banking', icon: <Landmark className="h-5 w-5" /> },
   { value: 'Credit Card', label: 'Credit Card', icon: <CreditCard className="h-5 w-5" /> },
   { value: 'COD', label: 'Cash on Delivery (COD)', icon: <Truck className="h-5 w-5" /> },
@@ -109,6 +112,8 @@ export function PaymentDialog({ supply, isOpen, onClose, onConfirm }: PaymentDia
   const [selectedMethod, setSelectedMethod] = useState<PaymentMethod>('Scan & Pay');
   const [isProcessing, setIsProcessing] = useState(false);
   const [showScanner, setShowScanner] = useState(false);
+  const [upiId, setUpiId] = useState('');
+  const { toast } = useToast();
 
   const totalCost = supply.neededQuantity * supply.pricePerUnit;
 
@@ -116,16 +121,28 @@ export function PaymentDialog({ supply, isOpen, onClose, onConfirm }: PaymentDia
     setIsProcessing(true);
     // Simulate payment processing
     setTimeout(() => {
-        onConfirm(supply, selectedMethod);
+        onConfirm(supply, selectedMethod === 'UPI' ? `UPI (${upiId})` as PaymentMethod : selectedMethod);
         setIsProcessing(false);
         setShowScanner(false);
+        setUpiId('');
     }, 1500);
   }
 
   const handleConfirm = () => {
     if (selectedMethod === 'Scan & Pay') {
         setShowScanner(true);
-    } else {
+    } else if (selectedMethod === 'UPI') {
+        if (!upiId.includes('@')) {
+            toast({
+                variant: 'destructive',
+                title: 'Invalid UPI ID',
+                description: 'Please enter a valid UPI ID in the format "name@bank".'
+            });
+            return;
+        }
+        processPayment();
+    }
+    else {
         processPayment();
     }
   };
@@ -161,31 +178,42 @@ export function PaymentDialog({ supply, isOpen, onClose, onConfirm }: PaymentDia
                 </DialogDescription>
                 </DialogHeader>
                 <div className="grid gap-4 py-4">
-                <div className="flex items-center justify-between font-semibold">
-                    <span>Total Amount:</span>
-                    <span>{formatCurrency(totalCost)}</span>
-                </div>
-                <RadioGroup value={selectedMethod} onValueChange={(value: PaymentMethod) => setSelectedMethod(value)} className="space-y-2">
-                    {paymentOptions.map((option) => (
-                        <div key={option.value}>
-                            <RadioGroupItem value={option.value} id={option.value} className="peer sr-only" />
-                            <Label
-                            htmlFor={option.value}
-                            className="flex items-center gap-3 rounded-md border-2 border-muted bg-popover p-3 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
-                            >
-                            {option.icon}
-                            {option.label}
-                            </Label>
+                    <div className="flex items-center justify-between font-semibold">
+                        <span>Total Amount:</span>
+                        <span>{formatCurrency(totalCost)}</span>
+                    </div>
+                    <RadioGroup value={selectedMethod} onValueChange={(value: PaymentMethod) => setSelectedMethod(value)} className="space-y-2">
+                        {paymentOptions.map((option) => (
+                            <div key={option.value}>
+                                <RadioGroupItem value={option.value} id={option.value} className="peer sr-only" />
+                                <Label
+                                htmlFor={option.value}
+                                className="flex items-center gap-3 rounded-md border-2 border-muted bg-popover p-3 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
+                                >
+                                {option.icon}
+                                {option.label}
+                                </Label>
+                            </div>
+                        ))}
+                    </RadioGroup>
+                    {selectedMethod === 'UPI' && (
+                        <div className="space-y-2 pt-2">
+                            <Label htmlFor="upi-id">UPI ID</Label>
+                            <Input 
+                                id="upi-id" 
+                                placeholder="your-name@bank" 
+                                value={upiId} 
+                                onChange={(e) => setUpiId(e.target.value)} 
+                            />
                         </div>
-                    ))}
-                </RadioGroup>
+                    )}
                 </div>
                 <DialogFooter>
-                <Button variant="outline" onClick={handleClose} disabled={isProcessing}>Cancel</Button>
-                <Button onClick={handleConfirm} disabled={isProcessing}>
-                    {isProcessing && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                    {isProcessing ? 'Processing...' : `Confirm & Pay`}
-                </Button>
+                    <Button variant="outline" onClick={handleClose} disabled={isProcessing}>Cancel</Button>
+                    <Button onClick={handleConfirm} disabled={isProcessing}>
+                        {isProcessing && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                        {isProcessing ? 'Processing...' : `Confirm & Pay`}
+                    </Button>
                 </DialogFooter>
             </>
         )}
