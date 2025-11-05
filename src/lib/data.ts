@@ -228,7 +228,8 @@ export const orders: Order[] = [
       totalCost: 1700,
       orderDate: new Date(new Date().setDate(new Date().getDate() - 5)).toISOString(),
       status: 'Delivered',
-      trackingId: 'TID-001'
+      trackingId: 'TID-001',
+      paymentMethod: 'Credit Card',
     },
     {
       id: 'ORD-002',
@@ -239,7 +240,8 @@ export const orders: Order[] = [
       totalCost: 965,
       orderDate: new Date(new Date().setDate(new Date().getDate() - 2)).toISOString(),
       status: 'Shipped',
-      trackingId: 'TID-002'
+      trackingId: 'TID-002',
+      paymentMethod: 'Net Banking',
     },
     {
       id: 'ORD-003',
@@ -247,7 +249,8 @@ export const orders: Order[] = [
       totalCost: 300,
       orderDate: new Date().toISOString(),
       status: 'Processing',
-      trackingId: 'TID-003'
+      trackingId: 'TID-003',
+      paymentMethod: 'COD',
     }
   ];
   

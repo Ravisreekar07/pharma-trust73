@@ -13,7 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import type { Order, OrderStatus } from '@/lib/types';
 import { format, parseISO } from 'date-fns';
 import { Button } from '../ui/button';
-import { Truck } from 'lucide-react';
+import { CreditCard, Truck } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 const statusVariant: Record<OrderStatus, 'default' | 'secondary' | 'destructive'> = {
@@ -48,6 +48,7 @@ export function OrdersTable({ orders }: { orders: Order[] }) {
                     <TableHead>Date</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead>Total Cost</TableHead>
+                    <TableHead>Payment</TableHead>
                     <TableHead className="text-right">Tracking</TableHead>
                 </TableRow>
             </TableHeader>
@@ -67,6 +68,12 @@ export function OrdersTable({ orders }: { orders: Order[] }) {
                             <Badge variant={statusVariant[order.status]}>{order.status}</Badge>
                         </TableCell>
                         <TableCell>{formatCurrency(order.totalCost)}</TableCell>
+                        <TableCell>
+                            <div className="flex items-center gap-2">
+                                <CreditCard className="h-4 w-4 text-muted-foreground" />
+                                <span>{order.paymentMethod}</span>
+                            </div>
+                        </TableCell>
                         <TableCell className="text-right">
                             <Button variant="outline" size="sm" onClick={() => handleTrackOrder(order.id)}>
                                 <Truck className="mr-2 h-4 w-4" />

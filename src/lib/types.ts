@@ -74,6 +74,8 @@ export interface NeededSupply {
 }
 
 export type OrderStatus = 'Placed' | 'Processing' | 'Shipped' | 'In-Transit' | 'Delivered';
+export type PaymentMethod = 'Credit Card' | 'Net Banking' | 'COD';
+
 
 export interface OrderItem {
     name: string;
@@ -88,6 +90,7 @@ export interface Order {
     orderDate: string;
     status: OrderStatus;
     trackingId: string;
+    paymentMethod: PaymentMethod;
 }
 
 export interface TrackingUpdate {
