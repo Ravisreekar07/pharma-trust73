@@ -1,4 +1,5 @@
 
+'use client';
 import {
     Table,
     TableBody,
@@ -10,6 +11,10 @@ import {
   import { Badge } from '@/components/ui/badge';
   import { Progress } from '@/components/ui/progress';
   import type { NeededSupply } from '@/lib/types';
+  import { Button } from '../ui/button';
+  import { ShoppingCart } from 'lucide-react';
+  import { useToast } from '@/hooks/use-toast';
+  import { useRouter } from 'next/navigation';
   
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount);
@@ -24,8 +29,21 @@ import {
   }
   
   export function NeededSuppliesTable({ supplies }: { supplies: NeededSupply[] }) {
+    const { toast } = useToast();
+    const router = useRouter();
+
     if (supplies.length === 0) {
         return <p className="text-muted-foreground text-center">No supplies are currently needed.</p>;
+    }
+
+    const handleOrder = (supply: NeededSupply) => {
+        // In a real app, this would trigger a more complex ordering flow.
+        // For now, we'll just show a toast and redirect to the orders page.
+        toast({
+            title: "Order Placed",
+            description: `An order for ${supply.neededQuantity} units of ${supply.name} has been initiated.`,
+        });
+        router.push('/dashboard/orders');
     }
 
     return (
@@ -36,7 +54,8 @@ import {
             <TableHead>Category</TableHead>
             <TableHead>Stock Level</TableHead>
             <TableHead>Needed</TableHead>
-            <TableHead className="text-right">Unit Price</TableHead>
+            <TableHead>Unit Price</TableHead>
+            <TableHead className="text-right">Action</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -53,7 +72,13 @@ import {
                         </div>
                     </TableCell>
                     <TableCell>{supply.neededQuantity.toLocaleString()}</TableCell>
-                    <TableCell className="text-right">{formatCurrency(supply.pricePerUnit)}</TableCell>
+                    <TableCell>{formatCurrency(supply.pricePerUnit)}</TableCell>
+                    <TableCell className="text-right">
+                        <Button variant="outline" size="sm" onClick={() => handleOrder(supply)}>
+                           <ShoppingCart className="mr-2 h-4 w-4" />
+                           Order
+                        </Button>
+                    </TableCell>
                 </TableRow>
             )
           })}

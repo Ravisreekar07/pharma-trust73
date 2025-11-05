@@ -22,6 +22,7 @@ import {
   Package,
   Receipt,
   ClipboardList,
+  ShoppingCart,
 } from 'lucide-react';
 import AuthGuard from '@/components/auth-guard';
 import { Logo } from '@/components/logo';
@@ -39,7 +40,7 @@ function DashboardSidebar() {
     router.push('/login');
   };
 
-  const isActive = (path: string) => pathname === path;
+  const isActive = (path: string) => pathname.startsWith(path) && (pathname === path || path !== '/dashboard');
 
   return (
     <Sidebar>
@@ -49,7 +50,7 @@ function DashboardSidebar() {
       <SidebarContent>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton href="/dashboard" tooltip="Dashboard" isActive={isActive('/dashboard')}>
+            <SidebarMenuButton href="/dashboard" tooltip="Dashboard" isActive={pathname === '/dashboard'}>
               <Home />
               <span>Dashboard</span>
             </SidebarMenuButton>
@@ -76,6 +77,12 @@ function DashboardSidebar() {
             <SidebarMenuButton href="/dashboard/needed-drugs" tooltip="Needed Drugs" isActive={isActive('/dashboard/needed-drugs')}>
               <ClipboardList />
               <span>Needed Drugs</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+           <SidebarMenuItem>
+            <SidebarMenuButton href="/dashboard/orders" tooltip="Orders" isActive={isActive('/dashboard/orders')}>
+              <ShoppingCart />
+              <span>Orders</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

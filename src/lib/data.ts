@@ -1,5 +1,6 @@
 
-import type { User, Shipment, InventoryItem, Bill, NeededSupply, NeededSupplyCategory } from './types';
+
+import type { User, Shipment, InventoryItem, Bill, NeededSupply, Order, OrderTracking } from './types';
 
 export const users: User[] = [
   { id: '1', name: 'Dr. Evelyn Reed', email: 'fda@pharmatrust.com', role: 'FDA', avatar: `https://picsum.photos/seed/1/80/80` },
@@ -219,3 +220,62 @@ export const neededSupplies: NeededSupply[] = [
     { id: 'NS009', name: 'Standard First Aid Kit', category: 'First Aid Kit', presentQuantity: 3, neededQuantity: 15, pricePerUnit: 25.00 },
     { id: 'NS010', name: 'Atorvastatin (20mg)', category: 'Drug', presentQuantity: 40, neededQuantity: 150, pricePerUnit: 22.00 },
 ];
+
+export const orders: Order[] = [
+    {
+      id: 'ORD-001',
+      items: [{ name: 'Ibuprofen (200mg)', quantity: 200, pricePerUnit: 8.50 }],
+      totalCost: 1700,
+      orderDate: new Date(new Date().setDate(new Date().getDate() - 5)).toISOString(),
+      status: 'Delivered',
+      trackingId: 'TID-001'
+    },
+    {
+      id: 'ORD-002',
+      items: [
+        { name: 'Cough Syrup (100ml)', quantity: 85, pricePerUnit: 5.00 },
+        { name: 'Saline Solution (500ml)', quantity: 45, pricePerUnit: 12.00 }
+      ],
+      totalCost: 965,
+      orderDate: new Date(new Date().setDate(new Date().getDate() - 2)).toISOString(),
+      status: 'Shipped',
+      trackingId: 'TID-002'
+    },
+    {
+      id: 'ORD-003',
+      items: [{ name: 'Standard First Aid Kit', quantity: 12, pricePerUnit: 25.00 }],
+      totalCost: 300,
+      orderDate: new Date().toISOString(),
+      status: 'Processing',
+      trackingId: 'TID-003'
+    }
+  ];
+  
+  export const orderTrackings: OrderTracking[] = [
+    {
+      trackingId: 'TID-001',
+      updates: [
+        { timestamp: new Date(new Date().setDate(new Date().getDate() - 5)).toISOString(), location: 'Warehouse A', status: 'Order Placed' },
+        { timestamp: new Date(new Date().setDate(new Date().getDate() - 4)).toISOString(), location: 'Warehouse A', status: 'Processing' },
+        { timestamp: new Date(new Date().setDate(new Date().getDate() - 4)).toISOString(), location: 'Distribution Center X', status: 'Shipped' },
+        { timestamp: new Date(new Date().setDate(new Date().getDate() - 3)).toISOString(), location: 'City Hub Z', status: 'In-Transit' },
+        { timestamp: new Date(new Date().setDate(new Date().getDate() - 2)).toISOString(), location: 'Your Pharmacy', status: 'Out for Delivery' },
+        { timestamp: new Date(new Date().setDate(new Date().getDate() - 2)).toISOString(), location: 'Your Pharmacy', status: 'Delivered' }
+      ]
+    },
+    {
+      trackingId: 'TID-002',
+      updates: [
+        { timestamp: new Date(new Date().setDate(new Date().getDate() - 2)).toISOString(), location: 'Warehouse B', status: 'Order Placed' },
+        { timestamp: new Date(new Date().setDate(new Date().getDate() - 1)).toISOString(), location: 'Warehouse B', status: 'Processing' },
+        { timestamp: new Date(new Date().setDate(new Date().getDate() - 1)).toISOString(), location: 'Distribution Center Y', status: 'Shipped' }
+      ]
+    },
+    {
+        trackingId: 'TID-003',
+        updates: [
+          { timestamp: new Date().toISOString(), location: 'Warehouse C', status: 'Order Placed' },
+          { timestamp: new Date().toISOString(), location: 'Warehouse C', status: 'Processing' }
+        ]
+      }
+  ];

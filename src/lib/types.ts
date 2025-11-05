@@ -1,4 +1,5 @@
 
+
 export type Role = 'FDA' | 'Manufacturer' | 'Distributor' | 'Pharmacy' | 'Patient';
 
 export interface User {
@@ -70,4 +71,32 @@ export interface NeededSupply {
   presentQuantity: number;
   neededQuantity: number;
   pricePerUnit: number;
+}
+
+export type OrderStatus = 'Placed' | 'Processing' | 'Shipped' | 'In-Transit' | 'Delivered';
+
+export interface OrderItem {
+    name: string;
+    quantity: number;
+    pricePerUnit: number;
+}
+
+export interface Order {
+    id: string;
+    items: OrderItem[];
+    totalCost: number;
+    orderDate: string;
+    status: OrderStatus;
+    trackingId: string;
+}
+
+export interface TrackingUpdate {
+    timestamp: string;
+    location: string;
+    status: string;
+}
+
+export interface OrderTracking {
+    trackingId: string;
+    updates: TrackingUpdate[];
 }
