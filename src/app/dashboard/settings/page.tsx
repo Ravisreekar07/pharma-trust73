@@ -4,7 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Bell, Palette } from 'lucide-react';
+import { Bell, Palette, Lock } from 'lucide-react';
 import { useTheme } from 'next-themes';
 
 export default function SettingsPage() {
@@ -42,6 +42,38 @@ export default function SettingsPage() {
               </p>
             </div>
             <Switch id="push-notifications" />
+          </div>
+        </CardContent>
+      </Card>
+
+       <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Lock className="h-5 w-5" />
+            Permissions
+          </CardTitle>
+          <CardDescription>
+            Manage device permissions for the application.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="flex items-center justify-between rounded-lg border p-4">
+            <div className="space-y-0.5">
+              <Label htmlFor="camera-permission" className="text-base">Camera Permission</Label>
+              <p className="text-sm text-muted-foreground">
+                Allow the app to access your device's camera for scanning.
+              </p>
+            </div>
+            <Switch id="camera-permission" defaultChecked />
+          </div>
+          <div className="flex items-center justify-between rounded-lg border p-4">
+            <div className="space-y-0.5">
+              <Label htmlFor="scanner-permission" className="text-base">Scanner Permission</Label>
+              <p className="text-sm text-muted-foreground">
+                Enable barcode and QR code scanning features.
+              </p>
+            </div>
+            <Switch id="scanner-permission" defaultChecked />
           </div>
         </CardContent>
       </Card>
