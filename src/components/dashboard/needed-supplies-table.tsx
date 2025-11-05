@@ -15,6 +15,7 @@ import {
   import { ShoppingCart } from 'lucide-react';
   import { useToast } from '@/hooks/use-toast';
   import { useRouter } from 'next/navigation';
+  import { useAppData } from '@/contexts/app-data-provider';
   
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount);
@@ -31,14 +32,14 @@ import {
   export function NeededSuppliesTable({ supplies }: { supplies: NeededSupply[] }) {
     const { toast } = useToast();
     const router = useRouter();
+    const { addOrder } = useAppData();
 
     if (supplies.length === 0) {
         return <p className="text-muted-foreground text-center">No supplies are currently needed.</p>;
     }
 
     const handleOrder = (supply: NeededSupply) => {
-        // In a real app, this would trigger a more complex ordering flow.
-        // For now, we'll just show a toast and redirect to the orders page.
+        addOrder(supply);
         toast({
             title: "Order Placed",
             description: `An order for ${supply.neededQuantity} units of ${supply.name} has been initiated.`,

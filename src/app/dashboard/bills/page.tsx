@@ -4,7 +4,6 @@
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { bills as initialBills } from '@/lib/data';
 import type { Bill } from '@/lib/types';
 import { BillsTable } from '@/components/dashboard/bills-table';
 import { Button } from '@/components/ui/button';
@@ -12,19 +11,29 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { BillScanner } from '@/components/dashboard/bill-scanner';
 import { useToast } from '@/hooks/use-toast';
 import { ScanBarcode } from 'lucide-react';
+import { useAppData } from '@/contexts/app-data-provider';
 
 export default function BillsPage() {
-  const [bills, setBills] = useState<Bill[]>(initialBills);
+  const { bills, addBill } = useAppData();
   const [isScannerOpen, setIsScannerOpen] = useState(false);
   const { toast } = useToast();
 
   const handleBillScanned = (newBill: Bill) => {
-    setBills(prevBills => [newBill, ...prevBills]);
+    const alreadyExists = bills.some(b => b.id === newBill.id);
+    if (alreadyExists) {
+        toast({
+            variant: "destructive",
+            title: "Scan Error",
+            description: "This bill has already been added."
+        })
+    } else {
+        addBill(newBill);
+        toast({
+            title: "Bill Added",
+            description: `Bill ${newBill.id} has been successfully added.`,
+        });
+    }
     setIsScannerOpen(false);
-    toast({
-        title: "Bill Added",
-        description: `Bill ${newBill.id} has been successfully added.`,
-    })
   };
 
   const salesBills = bills.filter(bill => bill.type === 'Sale');

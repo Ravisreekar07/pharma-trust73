@@ -1,13 +1,15 @@
 
 
+'use client';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { orders } from '@/lib/data';
 import { OrdersTable } from '@/components/dashboard/orders-table';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Plus } from 'lucide-react';
+import { useAppData } from '@/contexts/app-data-provider';
 
 export default function OrdersPage() {
+  const { orders } = useAppData();
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold tracking-tight font-headline">Supply Orders</h1>

@@ -29,6 +29,7 @@ import { Logo } from '@/components/logo';
 import { UserNav } from '@/components/dashboard/user-nav';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/use-auth';
+import { AppDataProvider } from '@/contexts/app-data-provider';
 
 function DashboardSidebar() {
   const { logout } = useAuth();
@@ -124,17 +125,19 @@ function DashboardHeader() {
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   return (
     <AuthGuard>
-      <SidebarProvider>
-        <div className="flex min-h-screen w-full">
-            <DashboardSidebar />
-            <SidebarInset className="flex flex-col">
-                <DashboardHeader />
-                <main className="flex-1 overflow-auto p-4 sm:px-6 sm:py-0">
-                    {children}
-                </main>
-            </SidebarInset>
-        </div>
-      </SidebarProvider>
+      <AppDataProvider>
+        <SidebarProvider>
+          <div className="flex min-h-screen w-full">
+              <DashboardSidebar />
+              <SidebarInset className="flex flex-col">
+                  <DashboardHeader />
+                  <main className="flex-1 overflow-auto p-4 sm:px-6 sm:py-0">
+                      {children}
+                  </main>
+              </SidebarInset>
+          </div>
+        </SidebarProvider>
+      </AppDataProvider>
     </AuthGuard>
   );
 }

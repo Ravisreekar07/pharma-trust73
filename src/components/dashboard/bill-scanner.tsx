@@ -3,11 +3,9 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
 import { Camera, Scan, Loader2 } from 'lucide-react';
 import type { Bill } from '@/lib/types';
-import { bills } from '@/lib/data';
 
 interface BillScannerProps {
   onBillScanned: (bill: Bill) => void;
@@ -67,16 +65,7 @@ export function BillScanner({ onBillScanned }: BillScannerProps) {
     setTimeout(() => {
       // In a real app, you would use a library to decode the barcode from the video stream.
       // Here, we'll just simulate a successful scan.
-      const alreadyExists = bills.some(b => b.id === newScannableBill.id);
-      if (alreadyExists) {
-        toast({
-            variant: "destructive",
-            title: "Scan Error",
-            description: "This bill has already been added."
-        })
-      } else {
-        onBillScanned(newScannableBill);
-      }
+      onBillScanned(newScannableBill);
       setIsScanning(false);
     }, 1500);
   };

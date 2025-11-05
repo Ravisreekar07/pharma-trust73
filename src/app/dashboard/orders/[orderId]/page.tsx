@@ -3,13 +3,14 @@
 'use client';
 import { useParams } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { orders, orderTrackings } from '@/lib/data';
+import { orderTrackings } from '@/lib/data';
 import { Order, OrderTracking, TrackingUpdate } from '@/lib/types';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { ArrowLeft, CheckCircle, Package, Truck, Warehouse } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { format, parseISO } from 'date-fns';
+import { useAppData } from '@/contexts/app-data-provider';
 
 const statusIcons: { [key: string]: React.ReactNode } = {
     'Order Placed': <Package className="h-5 w-5 text-primary" />,
@@ -41,8 +42,33 @@ function TrackingTimeline({ updates }: { updates: TrackingUpdate[] }) {
 
 export default function OrderTrackingPage() {
   const { orderId } = useParams();
+  const { orders } = useAppData();
   const order: Order | undefined = orders.find(o => o.id === orderId);
   const trackingInfo: OrderTracking | undefined = order ? orderTrackings.find(t => t.trackingId === order.trackingId) : undefined;
+
+  // Simulate tracking for newly created orders
+    if (order && !trackingInfo) {
+        return (
+            <div className="space-y-4">
+                <Button variant="outline" asChild>
+                    <Link href="/dashboard/orders">
+                        <ArrowLeft className="mr-2 h-4 w-4"/> Back to Orders
+                    </Link>
+                </Button>
+                <Card>
+                    <CardHeader>
+                    <CardTitle>Tracking Order: {order.id}</CardTitle>
+                    <CardDescription>
+                        Live updates for tracking ID: {order.trackingId}
+                    </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                       <p className="text-muted-foreground">Tracking information for this new order will be available shortly.</p>
+                    </CardContent>
+                </Card>
+            </div>
+        )
+    }
 
   if (!order || !trackingInfo) {
     return (
