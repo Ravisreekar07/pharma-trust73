@@ -1,3 +1,7 @@
+
+'use client';
+
+import { useState } from 'react';
 import { Store, Package, Users, ScanLine } from 'lucide-react';
 import {
   Card,
@@ -12,8 +16,46 @@ import { shipments } from '@/lib/data';
 import { Input } from '../ui/input';
 import { Button } from '../ui/button';
 import { Label } from '../ui/label';
+import { useToast } from '@/hooks/use-toast';
+import type { Shipment } from '@/lib/types';
 
 export function PharmacyDashboard() {
+  const { toast } = useToast();
+  const [batchId, setBatchId] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleVerification = () => {
+    if (!batchId) {
+      toast({
+        variant: 'destructive',
+        title: 'Verification Failed',
+        description: 'Please enter a batch ID.',
+      });
+      return;
+    }
+
+    setIsLoading(true);
+    // Simulate API call
+    setTimeout(() => {
+      const shipment = shipments.find(
+        (s) => s.batchId.toLowerCase() === batchId.toLowerCase()
+      );
+      if (shipment) {
+        toast({
+          title: 'Verification Successful',
+          description: `Drug: ${shipment.drugName}, Manufacturer: ${shipment.manufacturer}. The drug is authentic.`,
+        });
+      } else {
+        toast({
+          variant: 'destructive',
+          title: 'Verification Failed',
+          description: 'No drug found with this batch ID. The drug may be counterfeit.',
+        });
+      }
+      setIsLoading(false);
+    }, 500);
+  };
+
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold tracking-tight font-headline">Pharmacy Dashboard</h1>
@@ -62,11 +104,16 @@ export function PharmacyDashboard() {
           <CardContent className="space-y-4">
             <div className="grid gap-2">
                 <Label htmlFor="batch-id">Batch ID or QR Code</Label>
-                <Input id="batch-id" placeholder="Enter Batch ID" />
+                <Input 
+                  id="batch-id" 
+                  placeholder="Enter Batch ID"
+                  value={batchId}
+                  onChange={(e) => setBatchId(e.target.value)}
+                />
             </div>
-            <Button>
+            <Button onClick={handleVerification} disabled={isLoading}>
                 <ScanLine className="mr-2 h-4 w-4" />
-                Verify Authenticity
+                {isLoading ? 'Verifying...' : 'Verify Authenticity'}
             </Button>
           </CardContent>
         </Card>
