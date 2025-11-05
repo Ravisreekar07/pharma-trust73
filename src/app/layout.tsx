@@ -26,6 +26,7 @@ export default function RootLayout({
             attribute="class"
             defaultTheme="system"
             enableSystem
+            themes={['light', 'dark', 'zinc', 'rose']}
             disableTransitionOnChange
         >
           <AuthProvider>
