@@ -1,7 +1,7 @@
 
 'use client';
 import type { ReactNode } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import {
   SidebarProvider,
   Sidebar,
@@ -20,6 +20,8 @@ import {
   LogOut,
   Bell,
   Package,
+  Receipt,
+  ClipboardList,
 } from 'lucide-react';
 import AuthGuard from '@/components/auth-guard';
 import { Logo } from '@/components/logo';
@@ -30,11 +32,14 @@ import { useAuth } from '@/hooks/use-auth';
 function DashboardSidebar() {
   const { logout } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
 
   const handleLogout = () => {
     logout();
     router.push('/login');
   };
+
+  const isActive = (path: string) => pathname === path;
 
   return (
     <Sidebar>
@@ -44,21 +49,33 @@ function DashboardSidebar() {
       <SidebarContent>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton href="/dashboard" tooltip="Dashboard" isActive>
+            <SidebarMenuButton href="/dashboard" tooltip="Dashboard" isActive={isActive('/dashboard')}>
               <Home />
               <span>Dashboard</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton href="/dashboard/shipments" tooltip="Shipments">
+            <SidebarMenuButton href="/dashboard/shipments" tooltip="Shipments" isActive={isActive('/dashboard/shipments')}>
               <Truck />
               <span>Shipments</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton href="/dashboard/inventory" tooltip="Inventory">
+            <SidebarMenuButton href="/dashboard/inventory" tooltip="Inventory" isActive={isActive('/dashboard/inventory')}>
               <Package />
               <span>Inventory</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton href="/dashboard/bills" tooltip="Bills" isActive={isActive('/dashboard/bills')}>
+              <Receipt />
+              <span>Bills</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton href="/dashboard/needed-drugs" tooltip="Needed Drugs" isActive={isActive('/dashboard/needed-drugs')}>
+              <ClipboardList />
+              <span>Needed Drugs</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
@@ -66,7 +83,7 @@ function DashboardSidebar() {
       <SidebarFooter>
          <SidebarMenu>
             <SidebarMenuItem>
-                <SidebarMenuButton href="/dashboard/settings" tooltip="Settings">
+                <SidebarMenuButton href="/dashboard/settings" tooltip="Settings" isActive={isActive('/dashboard/settings')}>
                 <Settings />
                 <span>Settings</span>
                 </SidebarMenuButton>
