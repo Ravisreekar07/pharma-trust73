@@ -60,7 +60,7 @@ export default function SettingsPage() {
           <RadioGroup 
             value={theme}
             onValueChange={setTheme}
-            className="grid grid-cols-2 md:grid-cols-4 gap-4"
+            className="grid grid-cols-2 md:grid-cols-5 gap-4"
             >
             <div>
                 <RadioGroupItem value="light" id="light" className="peer sr-only" />
