@@ -18,6 +18,7 @@ import { Button } from '../ui/button';
 import { Label } from '../ui/label';
 import { useToast } from '@/hooks/use-toast';
 import type { Shipment } from '@/lib/types';
+import { format } from 'date-fns';
 
 export function PharmacyDashboard() {
   const { toast } = useToast();
@@ -43,7 +44,7 @@ export function PharmacyDashboard() {
       if (shipment) {
         toast({
           title: 'Verification Successful',
-          description: `Drug: ${shipment.drugName}, Manufacturer: ${shipment.manufacturer}. The drug is authentic.`,
+          description: `Drug: ${shipment.drugName}, Manufacturer: ${shipment.manufacturer}. Last seen at ${shipment.location} on ${format(new Date(shipment.lastUpdate), "MMM d, yyyy 'at' p")}. The drug is authentic.`,
         });
       } else {
         toast({

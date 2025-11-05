@@ -16,6 +16,7 @@ import { Label } from '../ui/label';
 import { useAuth } from '@/hooks/use-auth';
 import { useToast } from '@/hooks/use-toast';
 import { shipments } from '@/lib/data';
+import { format } from 'date-fns';
 
 export function PatientDashboard() {
     const { user } = useAuth();
@@ -42,7 +43,7 @@ export function PatientDashboard() {
         if (shipment) {
           toast({
             title: 'Verification Successful',
-            description: `Drug: ${shipment.drugName}, Manufacturer: ${shipment.manufacturer}. Your medication is authentic.`,
+            description: `Drug: ${shipment.drugName}, Manufacturer: ${shipment.manufacturer}. Last seen at ${shipment.location} on ${format(new Date(shipment.lastUpdate), "MMM d, yyyy 'at' p")}. Your medication is authentic.`,
           });
         } else {
           toast({
