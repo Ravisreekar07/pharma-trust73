@@ -10,9 +10,13 @@ interface AuthContextType {
   loading: boolean;
   login: (email: string, role: Role) => void;
   logout: () => void;
+  register: (newUser: Omit<User, 'id' | 'avatar'>) => void;
 }
 
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
+// In a real app, this would be persisted on a server.
+let users = [...mockUsers];
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -34,7 +38,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback((email: string, role: Role) => {
     setLoading(true);
-    const userToLogin = mockUsers.find(
+    const userToLogin = users.find(
       (u) => u.email.toLowerCase() === email.toLowerCase() && u.role === role
     );
 
@@ -53,8 +57,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem('pharma-user');
   }, []);
 
+  const register = useCallback((newUser: Omit<User, 'id' | 'avatar'>) => {
+    const existingUser = users.find(u => u.email.toLowerCase() === newUser.email.toLowerCase());
+    if (existingUser) {
+      throw new Error('A user with this email already exists.');
+    }
+
+    const userWithId: User = {
+      ...newUser,
+      id: (users.length + 1).toString(),
+      avatar: `/avatars/0${(users.length % 5) + 1}.png`,
+    };
+
+    users.push(userWithId);
+    // In a real app, you would also save this to your backend.
+  }, []);
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, logout, register }}>
       {children}
     </AuthContext.Provider>
   );
