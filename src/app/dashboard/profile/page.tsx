@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { useAuth } from '@/hooks/use-auth';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -8,9 +9,22 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Loader2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { useToast } from '@/hooks/use-toast';
+
 
 export default function ProfilePage() {
-  const { user, loading } = useAuth();
+  const { user, loading, updateUser } = useAuth();
+  const { toast } = useToast();
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  
+  useEffect(() => {
+    if (user) {
+      setName(user.name);
+      setEmail(user.email);
+    }
+  }, [user]);
 
   if (loading || !user) {
     return (
@@ -19,8 +33,21 @@ export default function ProfilePage() {
       </div>
     );
   }
+
+  const handleSubmit = () => {
+    setIsSubmitting(true);
+    // Simulate API call
+    setTimeout(() => {
+      updateUser({ name, email });
+      setIsSubmitting(false);
+      toast({
+        title: 'Profile Updated',
+        description: 'Your profile information has been successfully saved.',
+      });
+    }, 500);
+  };
   
-  const initials = user.name.split(' ').map(n => n[0]).join('');
+  const initials = name.split(' ').map(n => n[0]).join('');
 
   return (
     <div className="space-y-4">
@@ -33,29 +60,32 @@ export default function ProfilePage() {
         <CardContent className="space-y-6">
             <div className="flex items-center gap-4">
                 <Avatar className="h-20 w-20">
-                    <AvatarImage src={`https://picsum.photos/seed/${user.id}/80/80`} alt={user.name} />
+                    <AvatarImage src={`https://picsum.photos/seed/${user.id}/80/80`} alt={name} />
                     <AvatarFallback>{initials}</AvatarFallback>
                 </Avatar>
                 <div>
-                    <h2 className="text-2xl font-bold">{user.name}</h2>
-                    <p className="text-muted-foreground">{user.email}</p>
+                    <h2 className="text-2xl font-bold">{name}</h2>
+                    <p className="text-muted-foreground">{email}</p>
                     <Badge className="mt-2">{user.role}</Badge>
                 </div>
             </div>
 
           <div className="space-y-2">
             <Label htmlFor="name">Full Name</Label>
-            <Input id="name" defaultValue={user.name} />
+            <Input id="name" value={name} onChange={(e) => setName(e.target.value)} />
           </div>
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
-            <Input id="email" type="email" defaultValue={user.email} />
+            <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>
           <div className="space-y-2">
             <Label htmlFor="role">Role</Label>
             <Input id="role" defaultValue={user.role} disabled />
           </div>
-          <Button>Update Profile</Button>
+          <Button onClick={handleSubmit} disabled={isSubmitting}>
+            {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            Update Profile
+          </Button>
         </CardContent>
       </Card>
     </div>

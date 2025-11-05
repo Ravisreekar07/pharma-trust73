@@ -11,6 +11,7 @@ interface AuthContextType {
   login: (email: string, role: Role) => void;
   logout: () => void;
   register: (newUser: Omit<User, 'id' | 'avatar'>) => void;
+  updateUser: (updatedData: Partial<Omit<User, 'id' | 'role'>>) => void;
 }
 
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -72,9 +73,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     users.push(userWithId);
     // In a real app, you would also save this to your backend.
   }, []);
+  
+  const updateUser = useCallback((updatedData: Partial<Omit<User, 'id' | 'role'>>) => {
+    if (!user) return;
+
+    const updatedUser = { ...user, ...updatedData };
+    setUser(updatedUser);
+    localStorage.setItem('pharma-user', JSON.stringify(updatedUser));
+
+    // Also update the mock users array
+    const userIndex = users.findIndex(u => u.id === user.id);
+    if (userIndex !== -1) {
+      users[userIndex] = updatedUser;
+    }
+  }, [user]);
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout, register }}>
+    <AuthContext.Provider value={{ user, loading, login, logout, register, updateUser }}>
       {children}
     </AuthContext.Provider>
   );
