@@ -1,0 +1,81 @@
+'use client';
+
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Bell, Palette } from 'lucide-react';
+
+export default function SettingsPage() {
+  return (
+    <div className="space-y-8">
+      <h1 className="text-2xl font-bold tracking-tight font-headline">Settings</h1>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Bell className="h-5 w-5" />
+            Notifications
+          </CardTitle>
+          <CardDescription>
+            Manage how you receive notifications from PharmaTrust.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="flex items-center justify-between rounded-lg border p-4">
+            <div className="space-y-0.5">
+              <Label htmlFor="email-notifications" className="text-base">Email Notifications</Label>
+              <p className="text-sm text-muted-foreground">
+                Receive alerts for critical events like temperature deviations and delays.
+              </p>
+            </div>
+            <Switch id="email-notifications" defaultChecked />
+          </div>
+          <div className="flex items-center justify-between rounded-lg border p-4">
+            <div className="space-y-0.5">
+              <Label htmlFor="push-notifications" className="text-base">Push Notifications</Label>
+              <p className="text-sm text-muted-foreground">
+                Get real-time updates on your mobile device.
+              </p>
+            </div>
+            <Switch id="push-notifications" />
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Palette className="h-5 w-5" />
+            Appearance
+          </CardTitle>
+          <CardDescription>
+            Customize the look and feel of the application.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <RadioGroup defaultValue="light" className="grid grid-cols-3 gap-4">
+            <div>
+                <RadioGroupItem value="light" id="light" className="peer sr-only" />
+                <Label htmlFor="light" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                    Light
+                </Label>
+            </div>
+            <div>
+                <RadioGroupItem value="dark" id="dark" className="peer sr-only" />
+                <Label htmlFor="dark" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                    Dark
+                </Label>
+            </div>
+            <div>
+                <RadioGroupItem value="system" id="system" className="peer sr-only" />
+                <Label htmlFor="system" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                    System
+                </Label>
+            </div>
+          </RadioGroup>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

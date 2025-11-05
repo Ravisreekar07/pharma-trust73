@@ -66,7 +66,7 @@ function DashboardSidebar() {
       <SidebarFooter>
          <SidebarMenu>
             <SidebarMenuItem>
-                <SidebarMenuButton href="#" tooltip="Settings">
+                <SidebarMenuButton href="/dashboard/settings" tooltip="Settings">
                 <Settings />
                 <span>Settings</span>
                 </SidebarMenuButton>
