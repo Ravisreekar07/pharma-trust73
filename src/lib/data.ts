@@ -1,11 +1,11 @@
 import type { User, Shipment, InventoryItem } from './types';
 
 export const users: User[] = [
-  { id: '1', name: 'Dr. Evelyn Reed', email: 'fda@pharmatrust.com', role: 'FDA', avatar: '/avatars/01.png' },
-  { id: '2', name: 'John Smith', email: 'manufacturer@pharmatrust.com', role: 'Manufacturer', avatar: '/avatars/02.png' },
-  { id: '3', name: 'Maria Garcia', email: 'distributor@pharmatrust.com', role: 'Distributor', avatar: '/avatars/03.png' },
-  { id: '4', name: 'Chen Wei', email: 'pharmacy@pharmatrust.com', role: 'Pharmacy', avatar: '/avatars/04.png' },
-  { id: '5', name: 'Alice Johnson', email: 'patient@pharmatrust.com', role: 'Patient', avatar: '/avatars/05.png' },
+  { id: '1', name: 'Dr. Evelyn Reed', email: 'fda@pharmatrust.com', role: 'FDA', avatar: `https://picsum.photos/seed/1/80/80` },
+  { id: '2', name: 'John Smith', email: 'manufacturer@pharmatrust.com', role: 'Manufacturer', avatar: `https://picsum.photos/seed/2/80/80` },
+  { id: '3', name: 'Maria Garcia', email: 'distributor@pharmatrust.com', role: 'Distributor', avatar: `https://picsum.photos/seed/3/80/80` },
+  { id: '4', name: 'Chen Wei', email: 'pharmacy@pharmatrust.com', role: 'Pharmacy', avatar: `https://picsum.photos/seed/4/80/80` },
+  { id: '5', name: 'Alice Johnson', email: 'patient@pharmatrust.com', role: 'Patient', avatar: `https://picsum.photos/seed/5/80/80` },
 ];
 
 export const shipments: Shipment[] = [

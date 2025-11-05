@@ -10,7 +10,7 @@ interface AuthContextType {
   loading: boolean;
   login: (email: string, role: Role) => void;
   logout: () => void;
-  register: (newUser: Omit<User, 'id' | 'avatar'>) => void;
+  register: (newUser: Omit<User, 'id'>) => void;
   updateUser: (updatedData: Partial<Omit<User, 'id' | 'role'>>) => void;
 }
 
@@ -58,7 +58,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem('pharma-user');
   }, []);
 
-  const register = useCallback((newUser: Omit<User, 'id' | 'avatar'>) => {
+  const register = useCallback((newUser: Omit<User, 'id'>) => {
     const existingUser = users.find(u => u.email.toLowerCase() === newUser.email.toLowerCase());
     if (existingUser) {
       throw new Error('A user with this email already exists.');
@@ -67,7 +67,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const userWithId: User = {
       ...newUser,
       id: (users.length + 1).toString(),
-      avatar: `/avatars/0${(users.length % 5) + 1}.png`,
     };
 
     users.push(userWithId);

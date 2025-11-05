@@ -17,12 +17,14 @@ export default function ProfilePage() {
   const { toast } = useToast();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [avatar, setAvatar] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   
   useEffect(() => {
     if (user) {
       setName(user.name);
       setEmail(user.email);
+      setAvatar(user.avatar || '');
     }
   }, [user]);
 
@@ -38,7 +40,7 @@ export default function ProfilePage() {
     setIsSubmitting(true);
     // Simulate API call
     setTimeout(() => {
-      updateUser({ name, email });
+      updateUser({ name, email, avatar });
       setIsSubmitting(false);
       toast({
         title: 'Profile Updated',
@@ -60,7 +62,7 @@ export default function ProfilePage() {
         <CardContent className="space-y-6">
             <div className="flex items-center gap-4">
                 <Avatar className="h-20 w-20">
-                    <AvatarImage src={`https://picsum.photos/seed/${user.id}/80/80`} alt={name} />
+                    <AvatarImage src={avatar} alt={name} />
                     <AvatarFallback>{initials}</AvatarFallback>
                 </Avatar>
                 <div>
@@ -77,6 +79,10 @@ export default function ProfilePage() {
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
             <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+          </div>
+           <div className="space-y-2">
+            <Label htmlFor="avatar">Avatar URL</Label>
+            <Input id="avatar" value={avatar} onChange={(e) => setAvatar(e.target.value)} />
           </div>
           <div className="space-y-2">
             <Label htmlFor="role">Role</Label>
