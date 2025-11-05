@@ -22,3 +22,15 @@ export interface Shipment {
   temperature: number;
   humidity: number;
 }
+
+export type InventoryStatus = 'In Stock' | 'Low Stock' | 'Out of Stock';
+
+export interface InventoryItem {
+    id: string;
+    drugName: string;
+    batchId: string;
+    manufacturer: string;
+    quantity: number;
+    expiryDate: string;
+    status: InventoryStatus;
+}
