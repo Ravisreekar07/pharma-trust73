@@ -45,18 +45,17 @@ export default function ProfilePage() {
 
           <div className="space-y-2">
             <Label htmlFor="name">Full Name</Label>
-            <Input id="name" defaultValue={user.name} disabled />
+            <Input id="name" defaultValue={user.name} />
           </div>
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
-            <Input id="email" type="email" defaultValue={user.email} disabled />
+            <Input id="email" type="email" defaultValue={user.email} />
           </div>
           <div className="space-y-2">
             <Label htmlFor="role">Role</Label>
             <Input id="role" defaultValue={user.role} disabled />
           </div>
-          <Button disabled>Update Profile</Button>
-          <p className="text-sm text-muted-foreground">Profile editing is currently disabled.</p>
+          <Button>Update Profile</Button>
         </CardContent>
       </Card>
     </div>
