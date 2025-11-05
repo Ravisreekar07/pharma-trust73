@@ -3,6 +3,9 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { orders } from '@/lib/data';
 import { OrdersTable } from '@/components/dashboard/orders-table';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { Plus } from 'lucide-react';
 
 export default function OrdersPage() {
   return (
@@ -10,8 +13,18 @@ export default function OrdersPage() {
       <h1 className="text-2xl font-bold tracking-tight font-headline">Supply Orders</h1>
       <Card>
         <CardHeader>
-          <CardTitle>Order History</CardTitle>
-          <CardDescription>A list of all placed orders for medical supplies.</CardDescription>
+            <div className="flex items-center justify-between">
+                <div>
+                    <CardTitle>Order History</CardTitle>
+                    <CardDescription>A list of all placed orders for medical supplies.</CardDescription>
+                </div>
+                <Button asChild>
+                    <Link href="/dashboard/needed-drugs">
+                        <Plus className="mr-2 h-4 w-4" />
+                        New Order
+                    </Link>
+                </Button>
+            </div>
         </CardHeader>
         <CardContent>
           <OrdersTable orders={orders} />
