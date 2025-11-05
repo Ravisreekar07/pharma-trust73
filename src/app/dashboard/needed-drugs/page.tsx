@@ -1,16 +1,19 @@
 
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { neededSupplies } from '@/lib/data';
+import { NeededSuppliesTable } from '@/components/dashboard/needed-supplies-table';
 
 export default function NeededDrugsPage() {
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold tracking-tight font-headline">Needed Drugs</h1>
+      <h1 className="text-2xl font-bold tracking-tight font-headline">Needed Medical Supplies</h1>
       <Card>
         <CardHeader>
-          <CardTitle>Drug Requirements</CardTitle>
+          <CardTitle>Supply Requirements</CardTitle>
+          <CardDescription>A list of all medical supplies that are running low or are out of stock.</CardDescription>
         </CardHeader>
         <CardContent>
-          <p>This page is under construction. A list of needed drugs will be displayed here.</p>
+          <NeededSuppliesTable supplies={neededSupplies} />
         </CardContent>
       </Card>
     </div>

@@ -60,3 +60,14 @@ export interface Bill {
     totalAmount: number;
     status: BillStatus;
 }
+
+export type NeededSupplyCategory = 'Drug' | 'Syrup' | 'Saline' | 'Injection' | 'Bandage' | 'Sanitary' | 'Cotton' | 'Protein Powder' | 'First Aid Kit' | 'Other';
+
+export interface NeededSupply {
+  id: string;
+  name: string;
+  category: NeededSupplyCategory;
+  presentQuantity: number;
+  neededQuantity: number;
+  pricePerUnit: number;
+}

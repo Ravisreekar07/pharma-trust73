@@ -1,5 +1,5 @@
 
-import type { User, Shipment, InventoryItem, Bill } from './types';
+import type { User, Shipment, InventoryItem, Bill, NeededSupply, NeededSupplyCategory } from './types';
 
 export const users: User[] = [
   { id: '1', name: 'Dr. Evelyn Reed', email: 'fda@pharmatrust.com', role: 'FDA', avatar: `https://picsum.photos/seed/1/80/80` },
@@ -206,3 +206,16 @@ export const bills: Bill[] = [
         status: 'Paid',
     }
   ];
+
+export const neededSupplies: NeededSupply[] = [
+    { id: 'NS001', name: 'Ibuprofen (200mg)', category: 'Drug', presentQuantity: 0, neededQuantity: 200, pricePerUnit: 8.50 },
+    { id: 'NS002', name: 'Cough Syrup (100ml)', category: 'Syrup', presentQuantity: 15, neededQuantity: 100, pricePerUnit: 5.00 },
+    { id: 'NS003', name: 'Saline Solution (500ml)', category: 'Saline', presentQuantity: 5, neededQuantity: 50, pricePerUnit: 12.00 },
+    { id: 'NS004', name: 'Syringes (10ml)', category: 'Injection', presentQuantity: 150, neededQuantity: 500, pricePerUnit: 0.50 },
+    { id: 'NS005', name: 'Adhesive Bandages (Box of 100)', category: 'Bandage', presentQuantity: 20, neededQuantity: 50, pricePerUnit: 3.25 },
+    { id: 'NS006', name: 'Sanitizer (250ml)', category: 'Sanitary', presentQuantity: 30, neededQuantity: 100, pricePerUnit: 4.00 },
+    { id: 'NS007', name: 'Cotton Rolls', category: 'Cotton', presentQuantity: 10, neededQuantity: 40, pricePerUnit: 2.00 },
+    { id: 'NS008', name: 'Whey Protein (1kg)', category: 'Protein Powder', presentQuantity: 8, neededQuantity: 20, pricePerUnit: 30.00 },
+    { id: 'NS009', name: 'Standard First Aid Kit', category: 'First Aid Kit', presentQuantity: 3, neededQuantity: 15, pricePerUnit: 25.00 },
+    { id: 'NS010', name: 'Atorvastatin (20mg)', category: 'Drug', presentQuantity: 40, neededQuantity: 150, pricePerUnit: 22.00 },
+];
