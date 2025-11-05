@@ -41,11 +41,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (userToLogin) {
       setUser(userToLogin);
       localStorage.setItem('pharma-user', JSON.stringify(userToLogin));
+      setLoading(false);
     } else {
-      // In a real app, you'd throw an error. For this mock, we'll just fail silently.
-      console.error('Login failed: user not found');
+      setLoading(false);
+      throw new Error('Invalid credentials or role. Please try again.');
     }
-    setLoading(false);
   }, []);
 
   const logout = useCallback(() => {
