@@ -5,8 +5,11 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Bell, Palette } from 'lucide-react';
+import { useTheme } from 'next-themes';
 
 export default function SettingsPage() {
+  const { theme, setTheme } = useTheme();
+
   return (
     <div className="space-y-8">
       <h1 className="text-2xl font-bold tracking-tight font-headline">Settings</h1>
@@ -54,7 +57,11 @@ export default function SettingsPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <RadioGroup defaultValue="light" className="grid grid-cols-3 gap-4">
+          <RadioGroup 
+            value={theme}
+            onValueChange={setTheme}
+            className="grid grid-cols-3 gap-4"
+            >
             <div>
                 <RadioGroupItem value="light" id="light" className="peer sr-only" />
                 <Label htmlFor="light" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
