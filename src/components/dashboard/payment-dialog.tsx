@@ -66,20 +66,19 @@ export function PaymentDialog({ supply, isOpen, onClose, onConfirm }: PaymentDia
             <span>Total Amount:</span>
             <span>{formatCurrency(totalCost)}</span>
           </div>
-          <RadioGroup value={selectedMethod} onValueChange={(value: PaymentMethod) => setSelectedMethod(value)}>
-            <div className="space-y-2">
+          <RadioGroup value={selectedMethod} onValueChange={(value: PaymentMethod) => setSelectedMethod(value)} className="space-y-2">
               {paymentOptions.map((option) => (
-                <Label
-                  key={option.value}
-                  htmlFor={option.value}
-                  className="flex items-center gap-3 rounded-md border p-3 hover:bg-accent has-[:checked]:border-primary"
-                >
-                  <RadioGroupItem value={option.value} id={option.value} />
-                  {option.icon}
-                  {option.label}
-                </Label>
+                <div key={option.value}>
+                    <RadioGroupItem value={option.value} id={option.value} className="peer sr-only" />
+                    <Label
+                      htmlFor={option.value}
+                      className="flex items-center gap-3 rounded-md border-2 border-muted bg-popover p-3 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
+                    >
+                      {option.icon}
+                      {option.label}
+                    </Label>
+                </div>
               ))}
-            </div>
           </RadioGroup>
         </div>
         <DialogFooter>
