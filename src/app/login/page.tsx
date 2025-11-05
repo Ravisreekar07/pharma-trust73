@@ -65,25 +65,22 @@ export default function LoginPage() {
 
   function onSubmit(data: z.infer<typeof FormSchema>) {
     setIsLoading(true);
-    // Simulate API call
-    setTimeout(() => {
-      try {
-        login(data.email, data.role);
-        toast({
-          title: 'Login Successful',
-          description: "Welcome back! You're being redirected to your dashboard.",
-        });
-        router.push('/dashboard');
-      } catch (error) {
-        toast({
-          variant: 'destructive',
-          title: 'Login Failed',
-          description: 'Invalid credentials or role. Please try again.',
-        });
-      } finally {
-        setIsLoading(false);
-      }
-    }, 1000);
+    try {
+      login(data.email, data.role);
+      toast({
+        title: 'Login Successful',
+        description: "Welcome back! You're being redirected to your dashboard.",
+      });
+      router.push('/dashboard');
+    } catch (error: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Login Failed',
+        description: error.message || 'Invalid credentials or role. Please try again.',
+      });
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
