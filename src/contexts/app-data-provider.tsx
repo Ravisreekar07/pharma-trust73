@@ -1,14 +1,15 @@
+
 'use client';
 
 import type { ReactNode } from 'react';
 import React, { createContext, useState, useContext } from 'react';
-import type { Bill, Order, NeededSupply } from '@/lib/types';
+import type { Bill, Order, NeededSupply, PaymentMethod } from '@/lib/types';
 import { bills as initialBills, orders as initialOrders } from '@/lib/data';
 
 interface AppDataContextType {
   bills: Bill[];
   orders: Order[];
-  addOrder: (supply: NeededSupply) => void;
+  addOrder: (supply: NeededSupply, paymentMethod: PaymentMethod) => void;
   addBill: (bill: Bill) => void;
 }
 
@@ -22,12 +23,10 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     setBills(prevBills => [newBill, ...prevBills]);
   };
 
-  const addOrder = (supply: NeededSupply) => {
+  const addOrder = (supply: NeededSupply, paymentMethod: PaymentMethod) => {
     const newOrderId = `ORD-${(orders.length + 1).toString().padStart(3, '0')}`;
     const newTrackingId = `TID-${(orders.length + 1).toString().padStart(3, '0')}`;
-    const paymentMethods: ('Credit Card' | 'Net Banking' | 'COD')[] = ['Credit Card', 'Net Banking', 'COD'];
-    const randomPaymentMethod = paymentMethods[Math.floor(Math.random() * paymentMethods.length)];
-
+    
     const newOrder: Order = {
       id: newOrderId,
       items: [{ name: supply.name, quantity: supply.neededQuantity, pricePerUnit: supply.pricePerUnit }],
@@ -35,7 +34,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       orderDate: new Date().toISOString(),
       status: 'Processing',
       trackingId: newTrackingId,
-      paymentMethod: randomPaymentMethod,
+      paymentMethod: paymentMethod,
     };
     setOrders(prevOrders => [newOrder, ...prevOrders]);
 
@@ -58,7 +57,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         subtotal: newOrder.totalCost,
         gst: 5,
         totalAmount: totalAmount,
-        status: 'Pending',
+        status: paymentMethod === 'COD' ? 'Pending' : 'Paid',
     };
     addBill(newBill);
   };
