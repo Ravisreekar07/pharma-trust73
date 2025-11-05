@@ -1,0 +1,104 @@
+import type { ReactNode } from 'react';
+import {
+  SidebarProvider,
+  Sidebar,
+  SidebarHeader,
+  SidebarContent,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarFooter,
+  SidebarInset,
+} from '@/components/ui/sidebar';
+import {
+  Home,
+  Truck,
+  Settings,
+  LogOut,
+  Bell,
+  Package,
+} from 'lucide-react';
+import AuthGuard from '@/components/auth-guard';
+import { Logo } from '@/components/logo';
+import { UserNav } from '@/components/dashboard/user-nav';
+import { Button } from '@/components/ui/button';
+
+function DashboardSidebar() {
+  return (
+    <Sidebar>
+      <SidebarHeader>
+        <Logo />
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton href="/dashboard" tooltip="Dashboard" isActive>
+              <Home />
+              <span>Dashboard</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton href="#" tooltip="Shipments">
+              <Truck />
+              <span>Shipments</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton href="#" tooltip="Inventory">
+              <Package />
+              <span>Inventory</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarContent>
+      <SidebarFooter>
+         <SidebarMenu>
+            <SidebarMenuItem>
+                <SidebarMenuButton href="#" tooltip="Settings">
+                <Settings />
+                <span>Settings</span>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+                <SidebarMenuButton href="/login" tooltip="Logout">
+                <LogOut />
+                <span>Logout</span>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
+    </Sidebar>
+  );
+}
+
+function DashboardHeader() {
+    return (
+        <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
+            <div className="ml-auto flex items-center gap-4">
+                <Button variant="outline" size="icon">
+                    <Bell className="h-4 w-4" />
+                    <span className="sr-only">Toggle notifications</span>
+                </Button>
+                <UserNav />
+            </div>
+        </header>
+    )
+}
+
+export default function DashboardLayout({ children }: { children: ReactNode }) {
+  return (
+    <AuthGuard>
+      <SidebarProvider>
+        <div className="flex min-h-screen w-full">
+            <DashboardSidebar />
+            <SidebarInset className="flex flex-col">
+                <DashboardHeader />
+                <main className="flex-1 overflow-auto p-4 sm:px-6 sm:py-0">
+                    {children}
+                </main>
+            </SidebarInset>
+        </div>
+      </SidebarProvider>
+    </AuthGuard>
+  );
+}
