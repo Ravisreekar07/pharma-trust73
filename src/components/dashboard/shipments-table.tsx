@@ -1,3 +1,4 @@
+
 import {
   Table,
   TableBody,
@@ -8,6 +9,7 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import type { Shipment, ShipmentStatus } from '@/lib/types';
+import { format, formatDistanceToNow } from 'date-fns';
 
 const statusVariant: Record<ShipmentStatus, 'default' | 'secondary' | 'destructive'> = {
   Delivered: 'default',
@@ -24,7 +26,8 @@ export function ShipmentsTable({ shipments }: { shipments: Shipment[] }) {
         <TableRow>
           <TableHead>Drug Name</TableHead>
           <TableHead>Status</TableHead>
-          <TableHead>Distributor</TableHead>
+          <TableHead>Location</TableHead>
+          <TableHead>Last Update</TableHead>
           <TableHead className="text-right">Batch ID</TableHead>
         </TableRow>
       </TableHeader>
@@ -42,7 +45,15 @@ export function ShipmentsTable({ shipments }: { shipments: Shipment[] }) {
                 {shipment.status}
               </Badge>
             </TableCell>
-            <TableCell>{shipment.distributor}</TableCell>
+            <TableCell>{shipment.location}</TableCell>
+            <TableCell>
+              <div className="flex flex-col">
+                <span>{format(new Date(shipment.lastUpdate), "MM/dd/yyyy p")}</span>
+                <span className="text-sm text-muted-foreground">
+                  ({formatDistanceToNow(new Date(shipment.lastUpdate), { addSuffix: true })})
+                </span>
+              </div>
+            </TableCell>
             <TableCell className="text-right font-mono">{shipment.batchId}</TableCell>
           </TableRow>
         ))}

@@ -1,3 +1,4 @@
+
 import type { User, Shipment, InventoryItem } from './types';
 
 export const users: User[] = [
@@ -17,6 +18,7 @@ export const shipments: Shipment[] = [
     distributor: 'QuickShip',
     pharmacy: 'HealthFirst Pharmacy',
     status: 'Delivered',
+    location: 'HealthFirst Pharmacy',
     lastUpdate: '2023-10-26T10:00:00Z',
     temperature: 18,
     humidity: 55,
@@ -29,6 +31,7 @@ export const shipments: Shipment[] = [
     distributor: 'LogiCare',
     pharmacy: 'Wellness Drugstore',
     status: 'In-Transit',
+    location: 'City Y Hub',
     lastUpdate: '2023-10-27T14:30:00Z',
     temperature: 20,
     humidity: 60,
@@ -41,6 +44,7 @@ export const shipments: Shipment[] = [
     distributor: 'QuickShip',
     pharmacy: 'HealthFirst Pharmacy',
     status: 'Alert',
+    location: 'Warehouse B, City Y',
     lastUpdate: '2023-10-27T08:45:00Z',
     temperature: 28,
     humidity: 70,
@@ -53,6 +57,7 @@ export const shipments: Shipment[] = [
     distributor: 'LogiCare',
     pharmacy: 'CarePlus Pharmacy',
     status: 'Pending',
+    location: 'BioPharm Warehouse',
     lastUpdate: '2023-10-28T09:00:00Z',
     temperature: 22,
     humidity: 58,
@@ -65,6 +70,7 @@ export const shipments: Shipment[] = [
     distributor: 'QuickShip',
     pharmacy: 'Wellness Drugstore',
     status: 'Delayed',
+    location: 'Regional Hub, City X',
     lastUpdate: '2023-10-25T18:00:00Z',
     temperature: 21,
     humidity: 62,

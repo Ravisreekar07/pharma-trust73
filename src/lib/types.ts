@@ -1,3 +1,4 @@
+
 export type Role = 'FDA' | 'Manufacturer' | 'Distributor' | 'Pharmacy' | 'Patient';
 
 export interface User {
@@ -21,6 +22,7 @@ export interface Shipment {
   lastUpdate: string;
   temperature: number;
   humidity: number;
+  location: string;
 }
 
 export type InventoryStatus = 'In Stock' | 'Low Stock' | 'Out of Stock';
