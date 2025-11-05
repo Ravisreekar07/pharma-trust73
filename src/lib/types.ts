@@ -36,3 +36,27 @@ export interface InventoryItem {
     expiryDate: string;
     status: InventoryStatus;
 }
+
+export type BillType = 'Purchase' | 'Sale' | 'Shipping';
+export type BillStatus = 'Paid' | 'Pending' | 'Overdue';
+
+export interface BillItem {
+    description: string;
+    quantity: number;
+    unitPrice: number;
+    total: number;
+}
+
+export interface Bill {
+    id: string;
+    type: BillType;
+    from: string;
+    to: string;
+    date: string;
+    dueDate: string;
+    items: BillItem[];
+    subtotal: number;
+    gst: number;
+    totalAmount: number;
+    status: BillStatus;
+}

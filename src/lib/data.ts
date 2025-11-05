@@ -1,5 +1,5 @@
 
-import type { User, Shipment, InventoryItem } from './types';
+import type { User, Shipment, InventoryItem, Bill } from './types';
 
 export const users: User[] = [
   { id: '1', name: 'Dr. Evelyn Reed', email: 'fda@pharmatrust.com', role: 'FDA', avatar: `https://picsum.photos/seed/1/80/80` },
@@ -133,3 +133,76 @@ export const inventory: InventoryItem[] = [
         status: 'In Stock'
     }
 ];
+
+export const bills: Bill[] = [
+    {
+      id: 'BILL-001',
+      type: 'Purchase',
+      from: 'PharmaCo',
+      to: 'HealthFirst Pharmacy',
+      date: '2023-10-20T00:00:00Z',
+      dueDate: '2023-11-19T00:00:00Z',
+      items: [
+        { description: 'Metformin (500mg, 1000 units)', quantity: 1, unitPrice: 2000, total: 2000 },
+        { description: 'Atorvastatin (20mg, 500 units)', quantity: 1, unitPrice: 1500, total: 1500 },
+      ],
+      subtotal: 3500,
+      gst: 5,
+      totalAmount: 3675,
+      status: 'Paid',
+    },
+    {
+      id: 'BILL-002',
+      type: 'Shipping',
+      from: 'QuickShip',
+      to: 'HealthFirst Pharmacy',
+      date: '2023-10-22T00:00:00Z',
+      dueDate: '2023-11-21T00:00:00Z',
+      items: [{ description: 'Logistics for Shipment S001 & S003', quantity: 1, unitPrice: 350, total: 350 }],
+      subtotal: 350,
+      gst: 18,
+      totalAmount: 413,
+      status: 'Pending',
+    },
+    {
+      id: 'BILL-003',
+      type: 'Sale',
+      from: 'HealthFirst Pharmacy',
+      to: 'Alice Johnson',
+      date: '2023-10-28T00:00:00Z',
+      dueDate: '2023-10-28T00:00:00Z',
+      items: [{ description: 'Metformin (30-day supply)', quantity: 1, unitPrice: 25, total: 25 }],
+      subtotal: 25,
+      gst: 0,
+      totalAmount: 25,
+      status: 'Paid',
+    },
+    {
+        id: 'BILL-004',
+        type: 'Purchase',
+        from: 'MediGen',
+        to: 'Wellness Drugstore',
+        date: '2023-10-15T00:00:00Z',
+        dueDate: '2023-11-14T00:00:00Z',
+        items: [
+          { description: 'Lisinopril (10mg, 800 units)', quantity: 1, unitPrice: 1800, total: 1800 },
+        ],
+        subtotal: 1800,
+        gst: 5,
+        totalAmount: 1890,
+        status: 'Overdue',
+    },
+    {
+        id: 'BILL-005',
+        type: 'Shipping',
+        from: 'LogiCare',
+        to: 'Wellness Drugstore',
+        date: '2023-10-18T00:00:00Z',
+        dueDate: '2023-11-17T00:00:00Z',
+        items: [{ description: 'Logistics for Shipment S002', quantity: 1, unitPrice: 250, total: 250 }],
+        subtotal: 250,
+        gst: 18,
+        totalAmount: 295,
+        status: 'Paid',
+    }
+  ];
