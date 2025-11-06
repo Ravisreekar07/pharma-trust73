@@ -25,6 +25,7 @@ import {
   ShoppingCart,
   User,
   MessageSquare,
+  BarChart,
 } from 'lucide-react';
 import AuthGuard from '@/components/auth-guard';
 import { Logo } from '@/components/logo';
@@ -55,14 +56,17 @@ function DashboardSidebar() {
   const fdaNav = [
     { href: "/dashboard/shipments", icon: Truck, label: "Shipments" },
     { href: "/dashboard/bills", icon: Receipt, label: "Bills" },
+    { href: "/dashboard/analytics", icon: BarChart, label: "Analytics" },
   ];
   const manufacturerNav = [
     { href: "/dashboard/inventory", icon: Package, label: "Inventory" },
     { href: "/dashboard/shipments", icon: Truck, label: "Shipments" },
     { href: "/dashboard/bills", icon: Receipt, label: "Bills" },
+    { href: "/dashboard/analytics", icon: BarChart, label: "Analytics" },
   ];
   const distributorNav = [
     { href: "/dashboard/shipments", icon: Truck, label: "Shipments" },
+    { href: "/dashboard/analytics", icon: BarChart, label: "Analytics" },
   ];
   const pharmacyNav = [
     { href: "/dashboard/inventory", icon: Package, label: "Inventory" },
@@ -70,6 +74,7 @@ function DashboardSidebar() {
     { href: "/dashboard/needed-drugs", icon: ClipboardList, label: "Needed Drugs" },
     { href: "/dashboard/orders", icon: ShoppingCart, label: "Orders" },
     { href: "/dashboard/bills", icon: Receipt, label: "Bills" },
+    { href: "/dashboard/analytics", icon: BarChart, label: "Analytics" },
   ];
   const patientNav = [
       { href: "/dashboard/orders", icon: ShoppingCart, label: "My Medications" },

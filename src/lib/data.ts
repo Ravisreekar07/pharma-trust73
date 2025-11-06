@@ -1,5 +1,6 @@
 
 
+
 import type { User, Shipment, InventoryItem, Bill, NeededSupply, Order, OrderTracking } from './types';
 
 export const users: User[] = [
@@ -23,6 +24,9 @@ export const shipments: Shipment[] = [
     lastUpdate: '2023-10-26T10:00:00Z',
     temperature: 18,
     humidity: 55,
+    idealTemperatureRange: { min: 15, max: 25 },
+    idealHumidityRange: { min: 40, max: 60 },
+    expiryDate: '2025-10-31',
   },
   {
     id: 'S002',
@@ -36,6 +40,9 @@ export const shipments: Shipment[] = [
     lastUpdate: '2023-10-27T14:30:00Z',
     temperature: 20,
     humidity: 60,
+    idealTemperatureRange: { min: 15, max: 25 },
+    idealHumidityRange: { min: 40, max: 65 },
+    expiryDate: '2024-12-15',
   },
   {
     id: 'S003',
@@ -49,6 +56,9 @@ export const shipments: Shipment[] = [
     lastUpdate: '2023-10-27T08:45:00Z',
     temperature: 28,
     humidity: 70,
+    idealTemperatureRange: { min: 20, max: 25 },
+    idealHumidityRange: { min: 50, max: 65 },
+    expiryDate: '2025-05-20',
   },
   {
     id: 'S004',
@@ -62,6 +72,9 @@ export const shipments: Shipment[] = [
     lastUpdate: '2023-10-28T09:00:00Z',
     temperature: 22,
     humidity: 58,
+    idealTemperatureRange: { min: 20, max: 25 },
+    idealHumidityRange: { min: 50, max: 60 },
+    expiryDate: '2026-02-28',
   },
   {
     id: 'S005',
@@ -75,6 +88,9 @@ export const shipments: Shipment[] = [
     lastUpdate: '2023-10-25T18:00:00Z',
     temperature: 21,
     humidity: 62,
+    idealTemperatureRange: { min: 15, max: 30 },
+    idealHumidityRange: { min: 30, max: 70 },
+    expiryDate: '2024-11-30',
   },
 ];
 
@@ -86,7 +102,9 @@ export const inventory: InventoryItem[] = [
         manufacturer: 'PharmaCo',
         quantity: 500,
         expiryDate: '2025-10-31',
-        status: 'In Stock'
+        status: 'In Stock',
+        idealTemperatureRange: { min: 15, max: 25 },
+        idealHumidityRange: { min: 40, max: 60 },
     },
     {
         id: 'INV002',
@@ -95,7 +113,9 @@ export const inventory: InventoryItem[] = [
         manufacturer: 'MediGen',
         quantity: 250,
         expiryDate: '2024-12-15',
-        status: 'In Stock'
+        status: 'In Stock',
+        idealTemperatureRange: { min: 15, max: 25 },
+        idealHumidityRange: { min: 40, max: 65 },
     },
     {
         id: 'INV003',
@@ -104,7 +124,9 @@ export const inventory: InventoryItem[] = [
         manufacturer: 'PharmaCo',
         quantity: 40,
         expiryDate: '2025-05-20',
-        status: 'Low Stock'
+        status: 'Low Stock',
+        idealTemperatureRange: { min: 20, max: 25 },
+        idealHumidityRange: { min: 50, max: 65 },
     },
     {
         id: 'INV004',
@@ -113,7 +135,9 @@ export const inventory: InventoryItem[] = [
         manufacturer: 'BioPharm',
         quantity: 300,
         expiryDate: '2026-02-28',
-        status: 'In Stock'
+        status: 'In Stock',
+        idealTemperatureRange: { min: 20, max: 25 },
+        idealHumidityRange: { min: 50, max: 60 },
     },
     {
         id: 'INV005',
@@ -122,7 +146,9 @@ export const inventory: InventoryItem[] = [
         manufacturer: 'MediGen',
         quantity: 0,
         expiryDate: '2024-11-30',
-        status: 'Out of Stock'
+        status: 'Out of Stock',
+        idealTemperatureRange: { min: 15, max: 30 },
+        idealHumidityRange: { min: 30, max: 70 },
     },
     {
         id: 'INV006',
@@ -131,7 +157,9 @@ export const inventory: InventoryItem[] = [
         manufacturer: 'HealthWell',
         quantity: 150,
         expiryDate: '2025-08-01',
-        status: 'In Stock'
+        status: 'In Stock',
+        idealTemperatureRange: { min: 15, max: 25 },
+        idealHumidityRange: { min: 40, max: 60 },
     }
 ];
 

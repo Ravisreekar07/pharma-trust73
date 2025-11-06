@@ -12,6 +12,11 @@ export interface User {
 
 export type ShipmentStatus = 'Pending' | 'In-Transit' | 'Delivered' | 'Delayed' | 'Alert';
 
+export interface Range {
+    min: number;
+    max: number;
+}
+
 export interface Shipment {
   id: string;
   drugName: string;
@@ -24,6 +29,9 @@ export interface Shipment {
   temperature: number;
   humidity: number;
   location: string;
+  idealTemperatureRange: Range;
+  idealHumidityRange: Range;
+  expiryDate: string;
 }
 
 export type InventoryStatus = 'In Stock' | 'Low Stock' | 'Out of Stock';
@@ -36,6 +44,8 @@ export interface InventoryItem {
     quantity: number;
     expiryDate: string;
     status: InventoryStatus;
+    idealTemperatureRange: Range;
+    idealHumidityRange: Range;
 }
 
 export type BillType = 'Purchase' | 'Sale' | 'Shipping';
