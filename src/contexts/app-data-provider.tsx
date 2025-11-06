@@ -98,6 +98,14 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     }
   }, [addAlert]);
 
+  // Effect to generate alerts when shipments change
+  useEffect(() => {
+    shipments.forEach(shipment => {
+        generateAlerts(shipment);
+    })
+  }, [shipments, generateAlerts]);
+
+  // Effect to simulate live shipment updates
   useEffect(() => {
     const interval = setInterval(() => {
       setShipments((prevShipments) => {
@@ -134,14 +142,13 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         }
 
         updatedShipment.lastUpdate = new Date().toISOString();
-        generateAlerts(updatedShipment);
         newShipments[originalIndex] = updatedShipment;
         return newShipments;
       });
     }, 3000); 
 
     return () => clearInterval(interval);
-  }, [generateAlerts]);
+  }, []);
 
 
   return (
