@@ -46,7 +46,7 @@ function DashboardSidebar() {
 
   const fdaNav = [
     { href: "/dashboard/shipments", icon: Truck, label: "Shipments" },
-    { href: "/dashboard/bills", icon: Receipt, label: "Compliance" },
+    { href: "/dashboard/bills", icon: Receipt, label: "Bills" },
   ];
   const manufacturerNav = [
     { href: "/dashboard/inventory", icon: Package, label: "Inventory" },
