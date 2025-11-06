@@ -24,6 +24,7 @@ import {
   ClipboardList,
   ShoppingCart,
   User,
+  MessageSquare,
 } from 'lucide-react';
 import AuthGuard from '@/components/auth-guard';
 import { Logo } from '@/components/logo';
@@ -32,6 +33,7 @@ import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/use-auth';
 import { AppDataProvider } from '@/contexts/app-data-provider';
 import Link from 'next/link';
+import { FeedbackDialog } from '@/components/dashboard/feedback-dialog';
 
 function DashboardSidebar() {
   const { user, logout } = useAuth();
@@ -148,6 +150,12 @@ function DashboardHeader() {
               </nav>
             )}
             <div className="ml-auto flex items-center gap-4">
+                 <FeedbackDialog>
+                    <Button variant="outline">
+                        <MessageSquare className="mr-2 h-4 w-4" />
+                        Feedback
+                    </Button>
+                </FeedbackDialog>
                 <Button variant="outline" size="icon">
                     <Bell className="h-4 w-4" />
                     <span className="sr-only">Toggle notifications</span>
