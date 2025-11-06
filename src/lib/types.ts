@@ -119,3 +119,11 @@ export interface Alert {
     shipmentId: string;
     message: string;
 }
+
+export interface BlockchainTransaction {
+    blockNumber: number;
+    transactionHash: string;
+    timestamp: string;
+    event: string;
+    data: Record<string, any>;
+}

@@ -1,7 +1,8 @@
 
 
 
-import type { User, Shipment, InventoryItem, Bill, NeededSupply, Order, OrderTracking } from './types';
+
+import type { User, Shipment, InventoryItem, Bill, NeededSupply, Order, OrderTracking, BlockchainTransaction } from './types';
 
 export const users: User[] = [
   { id: '1', name: 'Dr. Evelyn Reed', email: 'fda@pharmatrust.com', role: 'FDA', avatar: `https://picsum.photos/seed/1/80/80` },
@@ -310,3 +311,67 @@ export const orders: Order[] = [
         ]
       }
   ];
+
+  // Helper function to create a simple hash
+const simpleHash = (data: string) => {
+  let hash = 0;
+  for (let i = 0; i < data.length; i++) {
+      const char = data.charCodeAt(i);
+      hash = ((hash << 5) - hash) + char;
+      hash |= 0; // Convert to 32bit integer
+  }
+  return '0x' + Math.abs(hash).toString(16).padStart(8, '0');
+};
+
+const generateBlockchainData = (): BlockchainTransaction[] => {
+    const transactions: BlockchainTransaction[] = [];
+    let blockNumber = 1024;
+    
+    shipments.forEach((shipment, index) => {
+        // Transaction for Batch Creation
+        transactions.push({
+            blockNumber: blockNumber++,
+            transactionHash: simpleHash(shipment.batchId + 'created'),
+            timestamp: new Date(new Date(shipment.lastUpdate).getTime() - 86400000 * 2).toISOString(), // 2 days before last update
+            event: 'Batch Created',
+            data: { 
+                batchId: shipment.batchId, 
+                drugName: shipment.drugName, 
+                manufacturer: shipment.manufacturer 
+            },
+        });
+
+        // Transaction for Shipment Pending/In-Transit
+        transactions.push({
+            blockNumber: blockNumber++,
+            transactionHash: simpleHash(shipment.id + shipment.status),
+            timestamp: shipment.lastUpdate,
+            event: `Shipment ${shipment.status}`,
+            data: { 
+                shipmentId: shipment.id,
+                status: shipment.status,
+                location: shipment.location,
+                distributor: shipment.distributor
+            },
+        });
+
+        // Transaction for Delivery
+        if (shipment.status === 'Delivered') {
+             transactions.push({
+                blockNumber: blockNumber++,
+                transactionHash: simpleHash(shipment.id + 'delivered'),
+                timestamp: new Date(new Date(shipment.lastUpdate).getTime() + 3600000).toISOString(), // 1 hour after last update
+                event: 'Shipment Delivered',
+                data: { 
+                    shipmentId: shipment.id,
+                    pharmacy: shipment.pharmacy,
+                    location: shipment.location,
+                },
+            });
+        }
+    });
+
+    return transactions.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+};
+
+export const blockchain: BlockchainTransaction[] = generateBlockchainData();

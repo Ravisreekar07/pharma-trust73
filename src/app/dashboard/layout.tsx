@@ -25,6 +25,7 @@ import {
   User,
   MessageSquare,
   BarChart,
+  Blocks,
 } from 'lucide-react';
 import AuthGuard from '@/components/auth-guard';
 import { Logo } from '@/components/logo';
@@ -58,16 +59,19 @@ function DashboardSidebar() {
     { href: "/dashboard/shipments", icon: Truck, label: "Shipments" },
     { href: "/dashboard/bills", icon: Receipt, label: "Bills" },
     { href: "/dashboard/analytics", icon: BarChart, label: "Analytics" },
+    { href: "/dashboard/blockchain", icon: Blocks, label: "Blockchain" },
   ];
   const manufacturerNav = [
     { href: "/dashboard/inventory", icon: Package, label: "Inventory" },
     { href: "/dashboard/shipments", icon: Truck, label: "Shipments" },
     { href: "/dashboard/bills", icon: Receipt, label: "Bills" },
     { href: "/dashboard/analytics", icon: BarChart, label: "Analytics" },
+    { href: "/dashboard/blockchain", icon: Blocks, label: "Blockchain" },
   ];
   const distributorNav = [
     { href: "/dashboard/shipments", icon: Truck, label: "Shipments" },
     { href: "/dashboard/analytics", icon: BarChart, label: "Analytics" },
+    { href: "/dashboard/blockchain", icon: Blocks, label: "Blockchain" },
   ];
   const pharmacyNav = [
     { href: "/dashboard/inventory", icon: Package, label: "Inventory" },
@@ -76,6 +80,7 @@ function DashboardSidebar() {
     { href: "/dashboard/orders", icon: ShoppingCart, label: "Orders" },
     { href: "/dashboard/bills", icon: Receipt, label: "Bills" },
     { href: "/dashboard/analytics", icon: BarChart, label: "Analytics" },
+    { href: "/dashboard/blockchain", icon: Blocks, label: "Blockchain" },
   ];
   const patientNav = [
       { href: "/dashboard/orders", icon: ShoppingCart, label: "My Medications" },
