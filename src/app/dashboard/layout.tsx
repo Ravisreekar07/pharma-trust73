@@ -45,7 +45,12 @@ function DashboardSidebar() {
     router.push('/login');
   };
 
-  const isActive = (path: string) => pathname.startsWith(path) && (pathname === path || path !== '/dashboard');
+  const isActive = (path: string) => {
+    if (path === '/dashboard') {
+        return pathname === '/dashboard';
+    }
+    return pathname.startsWith(path);
+  };
 
   const fdaNav = [
     { href: "/dashboard/shipments", icon: Truck, label: "Shipments" },
@@ -89,7 +94,7 @@ function DashboardSidebar() {
       <SidebarContent>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton href="/dashboard" tooltip="Dashboard" isActive={pathname === '/dashboard'}>
+            <SidebarMenuButton href="/dashboard" tooltip="Dashboard" isActive={isActive('/dashboard')}>
               <Home />
               <span>Dashboard</span>
             </SidebarMenuButton>
