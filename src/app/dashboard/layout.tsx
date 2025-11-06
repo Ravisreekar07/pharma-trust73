@@ -99,14 +99,14 @@ function DashboardSidebar() {
       <SidebarContent>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton href="/dashboard" tooltip="Dashboard" isActive={isActive('/dashboard')}>
+            <SidebarMenuButton href="/dashboard" tooltip="Dashboard" isActive={isActive('/dashboard')} variant="outline">
               <Home />
               <span>Dashboard</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           {currentNav.map((item) => (
             <SidebarMenuItem key={item.label}>
-              <SidebarMenuButton href={item.href} tooltip={item.label} isActive={isActive(item.href)}>
+              <SidebarMenuButton href={item.href} tooltip={item.label} isActive={isActive(item.href)} variant="outline">
                 <item.icon />
                 <span>{item.label}</span>
               </SidebarMenuButton>
@@ -117,19 +117,19 @@ function DashboardSidebar() {
       <SidebarFooter>
          <SidebarMenu>
             <SidebarMenuItem>
-                <SidebarMenuButton href="/dashboard/settings" tooltip="Settings" isActive={isActive('/dashboard/settings')}>
+                <SidebarMenuButton href="/dashboard/settings" tooltip="Settings" isActive={isActive('/dashboard/settings')} variant="outline">
                 <Settings />
                 <span>Settings</span>
                 </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-                <SidebarMenuButton href="/dashboard/profile" tooltip="Profile" isActive={isActive('/dashboard/profile')}>
+                <SidebarMenuButton href="/dashboard/profile" tooltip="Profile" isActive={isActive('/dashboard/profile')} variant="outline">
                 <User />
                 <span>Profile</span>
                 </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-                <SidebarMenuButton onClick={handleLogout} tooltip="Logout">
+                <SidebarMenuButton onClick={handleLogout} tooltip="Logout" variant="outline">
                 <LogOut />
                 <span>Logout</span>
                 </SidebarMenuButton>
