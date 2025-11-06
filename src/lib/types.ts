@@ -74,7 +74,7 @@ export interface NeededSupply {
 }
 
 export type OrderStatus = 'Placed' | 'Processing' | 'Shipped' | 'In-Transit' | 'Delivered';
-export type PaymentMethod = 'Credit Card' | 'Net Banking' | 'COD' | 'Scan & Pay' | 'UPI';
+export type PaymentMethod = 'Credit Card' | 'Net Banking' | 'COD' | 'Scan & Pay' | 'UPI' | `UPI (${string})`;
 
 
 export interface OrderItem {
