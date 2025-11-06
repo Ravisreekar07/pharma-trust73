@@ -9,7 +9,6 @@ import {
 import { OverviewCard } from './overview-card';
 import { ShipmentsTable } from './shipments-table';
 import { shipments } from '@/lib/data';
-import { AlertGenerator } from './alert-generator';
 
 export function FdaDashboard() {
   return (
@@ -41,24 +40,16 @@ export function FdaDashboard() {
           Icon={CheckCircle}
         />
       </div>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="lg:col-span-4">
+      <div className="grid gap-4">
+        <Card>
           <CardHeader>
             <CardTitle>Recent Shipments</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ShipmentsTable shipments={shipments} />
-          </CardContent>
-        </Card>
-        <Card className="lg:col-span-3">
-          <CardHeader>
-            <CardTitle>Alert Generation</CardTitle>
             <CardDescription>
-              Analyze shipment data to generate alerts for unusual events.
+              An overview of the most recent shipment activities.
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <AlertGenerator />
+            <ShipmentsTable shipments={shipments} />
           </CardContent>
         </Card>
       </div>
