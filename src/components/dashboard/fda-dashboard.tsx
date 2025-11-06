@@ -1,4 +1,4 @@
-import { FileCheck, AlertTriangle, Truck, CheckCircle } from 'lucide-react';
+import { FileCheck, AlertTriangle, Truck, CheckCircle, Sparkles } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -9,6 +9,7 @@ import {
 import { OverviewCard } from './overview-card';
 import { ShipmentsTable } from './shipments-table';
 import { shipments } from '@/lib/data';
+import { AlertGenerator } from './alert-generator';
 
 export function FdaDashboard() {
   return (
@@ -40,8 +41,8 @@ export function FdaDashboard() {
           Icon={CheckCircle}
         />
       </div>
-      <div className="grid gap-4">
-        <Card>
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
+        <Card className="lg:col-span-4">
           <CardHeader>
             <CardTitle>Recent Shipments</CardTitle>
             <CardDescription>
@@ -51,6 +52,20 @@ export function FdaDashboard() {
           <CardContent>
             <ShipmentsTable shipments={shipments} />
           </CardContent>
+        </Card>
+        <Card className="lg:col-span-3">
+            <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                    <Sparkles className="text-primary"/>
+                    Alert Generation
+                </CardTitle>
+                <CardDescription>
+                    Analyze shipment data to generate alerts for unusual events.
+                </CardDescription>
+            </CardHeader>
+            <CardContent>
+                <AlertGenerator />
+            </CardContent>
         </Card>
       </div>
     </div>

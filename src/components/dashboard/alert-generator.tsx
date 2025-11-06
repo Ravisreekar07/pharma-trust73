@@ -101,7 +101,7 @@ export function AlertGenerator() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Sparkles className="text-primary" /> AI-Generated Alert
+              <Sparkles className="text-primary" /> Generated Alert
             </DialogTitle>
             <DialogDescription>
               Based on the data provided, the system generated the following alert.
