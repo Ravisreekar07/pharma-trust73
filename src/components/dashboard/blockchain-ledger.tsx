@@ -62,7 +62,7 @@ export function BlockchainLedger({ transactions }: { transactions: BlockchainTra
         {transactions.map((tx) => (
           <Collapsible asChild key={tx.blockNumber} open={openRow === tx.blockNumber} onOpenChange={() => toggleRow(tx.blockNumber)}>
             <>
-              <TableRow className="cursor-pointer">
+              <TableRow>
                 <TableCell className="font-mono">{tx.blockNumber}</TableCell>
                 <TableCell>
                   <Badge variant={eventVariant[tx.event] || 'secondary'}>{tx.event}</Badge>
