@@ -113,3 +113,9 @@ export interface OrderTracking {
     trackingId: string;
     updates: TrackingUpdate[];
 }
+
+export interface Alert {
+    id: string;
+    shipmentId: string;
+    message: string;
+}

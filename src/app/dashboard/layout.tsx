@@ -18,7 +18,6 @@ import {
   Truck,
   Settings,
   LogOut,
-  Bell,
   Package,
   Receipt,
   ClipboardList,
@@ -35,6 +34,8 @@ import { useAuth } from '@/hooks/use-auth';
 import { AppDataProvider } from '@/contexts/app-data-provider';
 import Link from 'next/link';
 import { FeedbackDialog } from '@/components/dashboard/feedback-dialog';
+import { AlertsProvider } from '@/contexts/alerts-provider';
+import { AlertsMenu } from '@/components/dashboard/alerts-menu';
 
 function DashboardSidebar() {
   const { user, logout } = useAuth();
@@ -167,10 +168,7 @@ function DashboardHeader() {
                         Feedback
                     </Button>
                 </FeedbackDialog>
-                <Button variant="outline" size="icon">
-                    <Bell className="h-4 w-4" />
-                    <span className="sr-only">Toggle notifications</span>
-                </Button>
+                <AlertsMenu />
                 <UserNav />
             </div>
         </header>
@@ -183,6 +181,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
   if (user?.role === 'Patient') {
     return (
         <AuthGuard>
+          <AlertsProvider>
             <AppDataProvider>
               <div className="flex flex-col min-h-screen">
                 <DashboardHeader />
@@ -191,23 +190,26 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                  </main>
               </div>
             </AppDataProvider>
+          </AlertsProvider>
         </AuthGuard>
     )
   }
   
   return (
     <AuthGuard>
-      <AppDataProvider>
-        <SidebarProvider>
-            <DashboardSidebar />
-            <SidebarInset className="flex flex-col">
-                <DashboardHeader />
-                <main className="flex-1 overflow-auto p-4 sm:px-6 sm:py-0">
-                    {children}
-                </main>
-            </SidebarInset>
-        </SidebarProvider>
-      </AppDataProvider>
+      <AlertsProvider>
+        <AppDataProvider>
+          <SidebarProvider>
+              <DashboardSidebar />
+              <SidebarInset className="flex flex-col">
+                  <DashboardHeader />
+                  <main className="flex-1 overflow-auto p-4 sm:px-6 sm:py-0">
+                      {children}
+                  </main>
+              </SidebarInset>
+          </SidebarProvider>
+        </AppDataProvider>
+      </AlertsProvider>
     </AuthGuard>
   );
 }
