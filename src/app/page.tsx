@@ -13,12 +13,16 @@ import {
   User,
   Scale,
   FlaskConical,
+  MessageSquare,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Logo } from '@/components/logo';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Input } from '@/components/ui/input';
 
 const featureIcons = {
   "End-to-end drug traceability": <ShieldCheck className="h-8 w-8 text-primary" />,
@@ -302,6 +306,42 @@ export default function LandingPage() {
                 <Button variant="secondary">Request a Demo</Button>
                 <Button variant="outline">Partner with PharmaTrust</Button>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Feedback Section */}
+        <section id="feedback" className="w-full py-12 md:py-24 lg:py-32 bg-muted">
+          <div className="container grid items-center justify-center gap-4 px-4 text-center md:px-6">
+            <div className="space-y-3">
+              <h2 className="text-3xl font-bold tracking-tighter md:text-4xl/tight font-headline">Share Your Feedback</h2>
+              <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                We value your input. Let us know how we can improve the PharmaTrust platform.
+              </p>
+            </div>
+            <div className="mx-auto w-full max-w-lg space-y-4">
+              <Card>
+                <CardContent className="p-6 space-y-4">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2 text-left">
+                      <Label htmlFor="feedback-name">Name</Label>
+                      <Input id="feedback-name" placeholder="Enter your name" />
+                    </div>
+                    <div className="space-y-2 text-left">
+                      <Label htmlFor="feedback-email">Email</Label>
+                      <Input id="feedback-email" type="email" placeholder="Enter your email" />
+                    </div>
+                  </div>
+                  <div className="space-y-2 text-left">
+                    <Label htmlFor="feedback-message">Message</Label>
+                    <Textarea id="feedback-message" placeholder="Enter your feedback" className="min-h-[120px]" />
+                  </div>
+                  <Button type="submit" className="w-full">
+                    <MessageSquare className="mr-2 h-4 w-4" />
+                    Submit Feedback
+                  </Button>
+                </CardContent>
+              </Card>
             </div>
           </div>
         </section>
