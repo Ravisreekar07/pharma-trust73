@@ -23,6 +23,10 @@ import {
   Receipt,
   ClipboardList,
   ShoppingCart,
+  Shield,
+  Factory,
+  Store,
+  User,
 } from 'lucide-react';
 import AuthGuard from '@/components/auth-guard';
 import { Logo } from '@/components/logo';
@@ -32,7 +36,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { AppDataProvider } from '@/contexts/app-data-provider';
 
 function DashboardSidebar() {
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -42,6 +46,38 @@ function DashboardSidebar() {
   };
 
   const isActive = (path: string) => pathname.startsWith(path) && (pathname === path || path !== '/dashboard');
+
+  const fdaNav = [
+    { href: "/dashboard/shipments", icon: Truck, label: "Shipments" },
+    { href: "/dashboard/bills", icon: Receipt, label: "Compliance" },
+  ];
+  const manufacturerNav = [
+    { href: "/dashboard/inventory", icon: Package, label: "Inventory" },
+    { href: "/dashboard/shipments", icon: Truck, label: "Shipments" },
+    { href: "/dashboard/bills", icon: Receipt, label: "Bills" },
+  ];
+  const distributorNav = [
+    { href: "/dashboard/shipments", icon: Truck, label: "Shipments" },
+  ];
+  const pharmacyNav = [
+    { href: "/dashboard/inventory", icon: Package, label: "Inventory" },
+    { href: "/dashboard/needed-drugs", icon: ClipboardList, label: "Needed Drugs" },
+    { href: "/dashboard/orders", icon: ShoppingCart, label: "Orders" },
+    { href: "/dashboard/bills", icon: Receipt, label: "Bills" },
+  ];
+  const patientNav = [
+      { href: "/dashboard/orders", icon: ShoppingCart, label: "My Medications" },
+  ];
+
+  const roleNavs: { [key: string]: { href: string; icon: React.ElementType; label: string }[] } = {
+    FDA: fdaNav,
+    Manufacturer: manufacturerNav,
+    Distributor: distributorNav,
+    Pharmacy: pharmacyNav,
+    Patient: patientNav,
+  };
+
+  const currentNav = user ? roleNavs[user.role] : [];
 
   return (
     <Sidebar>
@@ -56,36 +92,14 @@ function DashboardSidebar() {
               <span>Dashboard</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton href="/dashboard/shipments" tooltip="Shipments" isActive={isActive('/dashboard/shipments')}>
-              <Truck />
-              <span>Shipments</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton href="/dashboard/inventory" tooltip="Inventory" isActive={isActive('/dashboard/inventory')}>
-              <Package />
-              <span>Inventory</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton href="/dashboard/bills" tooltip="Bills" isActive={isActive('/dashboard/bills')}>
-              <Receipt />
-              <span>Bills</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton href="/dashboard/needed-drugs" tooltip="Needed Drugs" isActive={isActive('/dashboard/needed-drugs')}>
-              <ClipboardList />
-              <span>Needed Drugs</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-           <SidebarMenuItem>
-            <SidebarMenuButton href="/dashboard/orders" tooltip="Orders" isActive={isActive('/dashboard/orders')}>
-              <ShoppingCart />
-              <span>Orders</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
+          {currentNav.map((item) => (
+            <SidebarMenuItem key={item.label}>
+              <SidebarMenuButton href={item.href} tooltip={item.label} isActive={isActive(item.href)}>
+                <item.icon />
+                <span>{item.label}</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter>
@@ -123,6 +137,24 @@ function DashboardHeader() {
 }
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
+  const { user } = useAuth();
+  
+  // Hide layout for patients
+  if (user?.role === 'Patient') {
+    return (
+        <AuthGuard>
+            <AppDataProvider>
+              <div className="flex flex-col min-h-screen">
+                <DashboardHeader />
+                 <main className="flex-1 overflow-auto p-4 sm:px-6 sm:py-0">
+                    {children}
+                 </main>
+              </div>
+            </AppDataProvider>
+        </AuthGuard>
+    )
+  }
+  
   return (
     <AuthGuard>
       <AppDataProvider>
