@@ -2,7 +2,8 @@
 'use client';
 
 import { useState } from 'react';
-import { ScanLine, Pill } from 'lucide-react';
+import Link from 'next/link';
+import { ScanLine, Pill, ShoppingCart } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -60,34 +61,54 @@ export function PatientDashboard() {
     <div className="space-y-4">
       <h1 className="text-2xl font-bold tracking-tight font-headline">Welcome, {user?.name.split(' ')[0]}</h1>
       <p className="text-muted-foreground">
-        Use this portal to check the authenticity of your medication.
+        Use this portal to check the authenticity of your medication or order new supplies.
       </p>
-      <Card className="max-w-2xl mx-auto mt-8">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Pill className="text-primary"/>
-            Verify Your Drug
-          </CardTitle>
-          <CardDescription>
-            Enter the batch ID or scan the QR code found on your medication's packaging.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="grid gap-2">
-              <Label htmlFor="batch-id">Batch ID or QR Code</Label>
-              <Input 
-                id="batch-id" 
-                placeholder="e.g., BATCH-A1B2" 
-                value={batchId}
-                onChange={(e) => setBatchId(e.target.value)}
-              />
-          </div>
-          <Button className="w-full" onClick={handleVerification} disabled={isLoading}>
-              <ScanLine className="mr-2 h-4 w-4" />
-              {isLoading ? 'Checking...' : 'Check Authenticity'}
-          </Button>
-        </CardContent>
-      </Card>
+      <div className="grid gap-4 md:grid-cols-2">
+        <Card>
+            <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+                <Pill className="text-primary"/>
+                Verify Your Drug
+            </CardTitle>
+            <CardDescription>
+                Enter the batch ID found on your medication's packaging to check its journey.
+            </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+            <div className="grid gap-2">
+                <Label htmlFor="batch-id">Batch ID</Label>
+                <Input 
+                    id="batch-id" 
+                    placeholder="e.g., BATCH-A1B2" 
+                    value={batchId}
+                    onChange={(e) => setBatchId(e.target.value)}
+                />
+            </div>
+            <Button className="w-full" onClick={handleVerification} disabled={isLoading}>
+                <ScanLine className="mr-2 h-4 w-4" />
+                {isLoading ? 'Checking...' : 'Check Authenticity'}
+            </Button>
+            </CardContent>
+        </Card>
+        <Card className="flex flex-col">
+            <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                    <ShoppingCart className="text-primary"/>
+                    Order New Medicine
+                </CardTitle>
+                <CardDescription>
+                    Browse available medical supplies and place a new order.
+                </CardDescription>
+            </CardHeader>
+            <CardContent className="flex-grow flex items-end">
+                <Button className="w-full" asChild>
+                    <Link href="/dashboard/needed-drugs">
+                        Order Now
+                    </Link>
+                </Button>
+            </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }

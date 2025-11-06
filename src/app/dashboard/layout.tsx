@@ -23,6 +23,7 @@ import {
   Receipt,
   ClipboardList,
   ShoppingCart,
+  User,
 } from 'lucide-react';
 import AuthGuard from '@/components/auth-guard';
 import { Logo } from '@/components/logo';
