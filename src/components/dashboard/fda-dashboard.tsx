@@ -52,7 +52,7 @@ export function FdaDashboard() {
         </Card>
         <Card className="lg:col-span-3">
           <CardHeader>
-            <CardTitle>AI Alert Generation</CardTitle>
+            <CardTitle>Alert Generation</CardTitle>
             <CardDescription>
               Analyze shipment data to generate alerts for unusual events.
             </CardDescription>
