@@ -23,10 +23,6 @@ import {
   Receipt,
   ClipboardList,
   ShoppingCart,
-  Shield,
-  Factory,
-  Store,
-  User,
 } from 'lucide-react';
 import AuthGuard from '@/components/auth-guard';
 import { Logo } from '@/components/logo';
@@ -111,6 +107,12 @@ function DashboardSidebar() {
                 </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
+                <SidebarMenuButton href="/dashboard/profile" tooltip="Profile" isActive={isActive('/dashboard/profile')}>
+                <User />
+                <span>Profile</span>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
                 <SidebarMenuButton onClick={handleLogout} tooltip="Logout">
                 <LogOut />
                 <span>Logout</span>
@@ -139,7 +141,6 @@ function DashboardHeader() {
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   const { user } = useAuth();
   
-  // Hide layout for patients
   if (user?.role === 'Patient') {
     return (
         <AuthGuard>
@@ -159,15 +160,13 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
     <AuthGuard>
       <AppDataProvider>
         <SidebarProvider>
-          <div className="flex min-h-screen w-full">
-              <DashboardSidebar />
-              <SidebarInset className="flex flex-col">
-                  <DashboardHeader />
-                  <main className="flex-1 overflow-auto p-4 sm:px-6 sm:py-0">
-                      {children}
-                  </main>
-              </SidebarInset>
-          </div>
+            <DashboardSidebar />
+            <SidebarInset className="flex flex-col">
+                <DashboardHeader />
+                <main className="flex-1 overflow-auto p-4 sm:px-6 sm:py-0">
+                    {children}
+                </main>
+            </SidebarInset>
         </SidebarProvider>
       </AppDataProvider>
     </AuthGuard>
