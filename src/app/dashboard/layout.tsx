@@ -61,6 +61,7 @@ function DashboardSidebar() {
   ];
   const pharmacyNav = [
     { href: "/dashboard/inventory", icon: Package, label: "Inventory" },
+    { href: "/dashboard/shipments", icon: Truck, label: "Shipments" },
     { href: "/dashboard/needed-drugs", icon: ClipboardList, label: "Needed Drugs" },
     { href: "/dashboard/orders", icon: ShoppingCart, label: "Orders" },
     { href: "/dashboard/bills", icon: Receipt, label: "Bills" },
