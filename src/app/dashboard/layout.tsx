@@ -31,6 +31,7 @@ import { UserNav } from '@/components/dashboard/user-nav';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/use-auth';
 import { AppDataProvider } from '@/contexts/app-data-provider';
+import Link from 'next/link';
 
 function DashboardSidebar() {
   const { user, logout } = useAuth();
@@ -64,6 +65,7 @@ function DashboardSidebar() {
   ];
   const patientNav = [
       { href: "/dashboard/orders", icon: ShoppingCart, label: "My Medications" },
+      { href: "/dashboard/bills", icon: Receipt, label: "Bills" },
   ];
 
   const roleNavs: { [key: string]: { href: string; icon: React.ElementType; label: string }[] } = {
@@ -126,8 +128,25 @@ function DashboardSidebar() {
 }
 
 function DashboardHeader() {
+    const { user } = useAuth();
+    const pathname = usePathname();
+    const isActive = (path: string) => pathname.startsWith(path);
+    
     return (
         <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
+             {user?.role === 'Patient' && (
+              <nav className="flex items-center gap-4">
+                 <Link href="/dashboard" className={`text-sm font-medium ${isActive('/dashboard') && !isActive('/dashboard/orders') && !isActive('/dashboard/bills')  ? 'text-primary' : 'text-muted-foreground'} transition-colors hover:text-primary`}>
+                    Dashboard
+                </Link>
+                <Link href="/dashboard/orders" className={`text-sm font-medium ${isActive('/dashboard/orders') ? 'text-primary' : 'text-muted-foreground'} transition-colors hover:text-primary`}>
+                    My Medications
+                </Link>
+                <Link href="/dashboard/bills" className={`text-sm font-medium ${isActive('/dashboard/bills') ? 'text-primary' : 'text-muted-foreground'} transition-colors hover:text-primary`}>
+                    Bills
+                </Link>
+              </nav>
+            )}
             <div className="ml-auto flex items-center gap-4">
                 <Button variant="outline" size="icon">
                     <Bell className="h-4 w-4" />
