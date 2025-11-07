@@ -37,14 +37,14 @@ const JsonViewer = ({ data }: { data: Record<string, any> }) => (
 );
 
 export function BlockchainLedger({ transactions }: { transactions: BlockchainTransaction[] }) {
-  const [openRow, setOpenRow] = useState<number | null>(null);
+  const [openRows, setOpenRows] = useState<Record<number, boolean>>({});
 
   if (transactions.length === 0) {
     return <p className="text-muted-foreground text-center">No blockchain data available.</p>;
   }
 
   const toggleRow = (blockNumber: number) => {
-    setOpenRow(openRow === blockNumber ? null : blockNumber);
+    setOpenRows(prev => ({ ...prev, [blockNumber]: !prev[blockNumber] }));
   };
 
   return (
@@ -60,7 +60,7 @@ export function BlockchainLedger({ transactions }: { transactions: BlockchainTra
       </TableHeader>
       <TableBody>
         {transactions.map((tx) => (
-          <Collapsible asChild key={tx.blockNumber} open={openRow === tx.blockNumber} onOpenChange={() => toggleRow(tx.blockNumber)}>
+          <Collapsible asChild key={tx.blockNumber} open={openRows[tx.blockNumber] || false} onOpenChange={() => toggleRow(tx.blockNumber)}>
             <>
               <TableRow>
                 <TableCell className="font-mono">{tx.blockNumber}</TableCell>
