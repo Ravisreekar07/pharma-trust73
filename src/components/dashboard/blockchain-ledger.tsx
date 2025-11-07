@@ -16,7 +16,7 @@ import {
   CollapsibleTrigger,
 } from '@/components/ui/collapsible';
 import { Button } from '@/components/ui/button';
-import { ChevronDown, ChevronsUpDown } from 'lucide-react';
+import { ChevronsUpDown } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import type { BlockchainTransaction } from '@/lib/types';
 import { format, parseISO } from 'date-fns';
