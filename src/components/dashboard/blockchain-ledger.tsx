@@ -55,41 +55,37 @@ export function BlockchainLedger({ transactions }: { transactions: BlockchainTra
           <TableHead>Event</TableHead>
           <TableHead>Timestamp</TableHead>
           <TableHead>Transaction Hash</TableHead>
-          <TableHead className="text-right">Details</TableHead>
+          <TableHead className="text-right w-[100px]">Details</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {transactions.map((tx) => (
-          <Collapsible asChild key={tx.blockNumber} open={openRows[tx.blockNumber] || false} onOpenChange={() => toggleRow(tx.blockNumber)}>
-            <>
+          <React.Fragment key={tx.blockNumber}>
+            <TableRow>
+              <TableCell className="font-mono">{tx.blockNumber}</TableCell>
+              <TableCell>
+                <Badge variant={eventVariant[tx.event] || 'secondary'}>{tx.event}</Badge>
+              </TableCell>
+              <TableCell>{format(parseISO(tx.timestamp), "MMM d, yyyy 'at' hh:mm a")}</TableCell>
+              <TableCell className="font-mono text-xs">{tx.transactionHash}</TableCell>
+              <TableCell className="text-right">
+                <Button variant="ghost" size="sm" onClick={() => toggleRow(tx.blockNumber)}>
+                  <span className="sr-only">Toggle Details</span>
+                  <ChevronsUpDown className="h-4 w-4" />
+                </Button>
+              </TableCell>
+            </TableRow>
+            {openRows[tx.blockNumber] && (
               <TableRow>
-                <TableCell className="font-mono">{tx.blockNumber}</TableCell>
-                <TableCell>
-                  <Badge variant={eventVariant[tx.event] || 'secondary'}>{tx.event}</Badge>
-                </TableCell>
-                <TableCell>{format(parseISO(tx.timestamp), "MMM d, yyyy 'at' hh:mm a")}</TableCell>
-                <TableCell className="font-mono text-xs">{tx.transactionHash}</TableCell>
-                <TableCell className="text-right">
-                  <CollapsibleTrigger asChild>
-                     <Button variant="ghost" size="sm">
-                        <span className="sr-only">Toggle Details</span>
-                        <ChevronsUpDown className="h-4 w-4" />
-                     </Button>
-                  </CollapsibleTrigger>
-                </TableCell>
+                  <TableCell colSpan={5} className="p-0">
+                      <div className="p-4 bg-muted/50">
+                          <h4 className="font-semibold mb-2">Transaction Data:</h4>
+                          <JsonViewer data={tx.data} />
+                      </div>
+                  </TableCell>
               </TableRow>
-              <CollapsibleContent asChild>
-                <TableRow>
-                    <TableCell colSpan={5} className="p-0">
-                        <div className="p-4 bg-muted/50">
-                            <h4 className="font-semibold mb-2">Transaction Data:</h4>
-                            <JsonViewer data={tx.data} />
-                        </div>
-                    </TableCell>
-                </TableRow>
-              </CollapsibleContent>
-            </>
-          </Collapsible>
+            )}
+          </React.Fragment>
         ))}
       </TableBody>
     </Table>
