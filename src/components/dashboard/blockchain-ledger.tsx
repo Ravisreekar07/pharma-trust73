@@ -37,14 +37,14 @@ const JsonViewer = ({ data }: { data: Record<string, any> }) => (
 );
 
 export function BlockchainLedger({ transactions }: { transactions: BlockchainTransaction[] }) {
-  const [openRows, setOpenRows] = useState<Record<number, boolean>>({});
+  const [openRow, setOpenRow] = useState<number | null>(null);
 
   if (transactions.length === 0) {
     return <p className="text-muted-foreground text-center">No blockchain data available.</p>;
   }
 
   const toggleRow = (blockNumber: number) => {
-    setOpenRows(prev => ({ ...prev, [blockNumber]: !prev[blockNumber] }));
+    setOpenRow(prev => (prev === blockNumber ? null : blockNumber));
   };
 
   return (
@@ -60,38 +60,36 @@ export function BlockchainLedger({ transactions }: { transactions: BlockchainTra
       </TableHeader>
       <TableBody>
         {transactions.map((tx) => (
-          <React.Fragment key={tx.blockNumber}>
-            <TableRow>
-              <TableCell className="font-mono">{tx.blockNumber}</TableCell>
-              <TableCell>
-                <Badge variant={eventVariant[tx.event] || 'secondary'}>{tx.event}</Badge>
-              </TableCell>
-              <TableCell>{format(parseISO(tx.timestamp), "MMM d, yyyy 'at' hh:mm a")}</TableCell>
-              <TableCell className="font-mono text-xs">{tx.transactionHash}</TableCell>
-              <TableCell className="text-right">
-                 <Collapsible open={openRows[tx.blockNumber] || false} onOpenChange={() => toggleRow(tx.blockNumber)}>
+           <Collapsible asChild key={tx.blockNumber} open={openRow === tx.blockNumber} onOpenChange={() => toggleRow(tx.blockNumber)}>
+            <>
+              <TableRow>
+                <TableCell className="font-mono">{tx.blockNumber}</TableCell>
+                <TableCell>
+                  <Badge variant={eventVariant[tx.event] || 'secondary'}>{tx.event}</Badge>
+                </TableCell>
+                <TableCell>{format(parseISO(tx.timestamp), "MMM d, yyyy 'at' hh:mm a")}</TableCell>
+                <TableCell className="font-mono text-xs">{tx.transactionHash}</TableCell>
+                <TableCell className="text-right">
                     <CollapsibleTrigger asChild>
                         <Button variant="ghost" size="sm">
                             <span className="sr-only">Toggle Details</span>
                             <ChevronsUpDown className="h-4 w-4" />
                         </Button>
                     </CollapsibleTrigger>
-                </Collapsible>
-              </TableCell>
-            </TableRow>
-            <CollapsibleContent asChild>
-                <TableRow>
-                    <TableCell colSpan={5} className="p-0">
-                        {openRows[tx.blockNumber] && (
-                            <div className="p-4 bg-muted/50">
-                                <h4 className="font-semibold mb-2">Transaction Data:</h4>
-                                <JsonViewer data={tx.data} />
-                            </div>
-                        )}
-                    </TableCell>
-                </TableRow>
-            </CollapsibleContent>
-          </React.Fragment>
+                </TableCell>
+              </TableRow>
+              <CollapsibleContent asChild>
+                  <TableRow>
+                      <TableCell colSpan={5} className="p-0">
+                          <div className="p-4 bg-muted/50">
+                              <h4 className="font-semibold mb-2">Transaction Data:</h4>
+                              <JsonViewer data={tx.data} />
+                          </div>
+                      </TableCell>
+                  </TableRow>
+              </CollapsibleContent>
+            </>
+          </Collapsible>
         ))}
       </TableBody>
     </Table>
