@@ -1,5 +1,5 @@
 
-import { FileCheck, AlertTriangle, Truck, CheckCircle, Cpu } from 'lucide-react';
+import { FileCheck, AlertTriangle, Truck, CheckCircle, Cpu, Blocks } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -9,8 +9,9 @@ import {
 } from '@/components/ui/card';
 import { OverviewCard } from './overview-card';
 import { ShipmentsTable } from './shipments-table';
-import { shipments } from '@/lib/data';
+import { shipments, blockchain } from '@/lib/data';
 import { IotChart } from './iot-chart';
+import { BlockchainLedger } from './blockchain-ledger';
 
 export function FdaDashboard() {
   return (
@@ -42,8 +43,8 @@ export function FdaDashboard() {
           Icon={CheckCircle}
         />
       </div>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="lg:col-span-4">
+      <div className="grid gap-4 md:grid-cols-1 lg:grid-cols-2">
+        <Card>
           <CardHeader>
             <CardTitle>Recent Shipments</CardTitle>
             <CardDescription>
@@ -54,7 +55,7 @@ export function FdaDashboard() {
             <ShipmentsTable shipments={shipments} />
           </CardContent>
         </Card>
-        <Card className="lg:col-span-3">
+        <Card>
             <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                     <Cpu className="text-primary"/>
@@ -69,6 +70,20 @@ export function FdaDashboard() {
             </CardContent>
         </Card>
       </div>
+      <Card>
+        <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+                <Blocks />
+                Transaction History
+            </CardTitle>
+            <CardDescription>
+                An immutable record of all supply chain events, secured by the blockchain.
+            </CardDescription>
+        </CardHeader>
+        <CardContent>
+            <BlockchainLedger transactions={blockchain} />
+        </CardContent>
+      </Card>
     </div>
   );
 }
