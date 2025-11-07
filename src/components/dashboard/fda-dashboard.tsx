@@ -1,4 +1,5 @@
-import { FileCheck, AlertTriangle, Truck, CheckCircle, Sparkles } from 'lucide-react';
+
+import { FileCheck, AlertTriangle, Truck, CheckCircle, Cpu } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -9,7 +10,7 @@ import {
 import { OverviewCard } from './overview-card';
 import { ShipmentsTable } from './shipments-table';
 import { shipments } from '@/lib/data';
-import { AlertGenerator } from './alert-generator';
+import { IotChart } from './iot-chart';
 
 export function FdaDashboard() {
   return (
@@ -56,15 +57,15 @@ export function FdaDashboard() {
         <Card className="lg:col-span-3">
             <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                    <Sparkles className="text-primary"/>
-                    Alert Generation
+                    <Cpu className="text-primary"/>
+                    Live IoT Data
                 </CardTitle>
                 <CardDescription>
-                    Analyze shipment data to generate alerts for unusual events.
+                    Real-time environmental monitoring for active shipments.
                 </CardDescription>
             </CardHeader>
             <CardContent>
-                <AlertGenerator />
+                <IotChart />
             </CardContent>
         </Card>
       </div>
