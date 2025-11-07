@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import React, { useState } from 'react';
 import {
   Table,
   TableBody,
@@ -69,22 +69,28 @@ export function BlockchainLedger({ transactions }: { transactions: BlockchainTra
               <TableCell>{format(parseISO(tx.timestamp), "MMM d, yyyy 'at' hh:mm a")}</TableCell>
               <TableCell className="font-mono text-xs">{tx.transactionHash}</TableCell>
               <TableCell className="text-right">
-                <Button variant="ghost" size="sm" onClick={() => toggleRow(tx.blockNumber)}>
-                  <span className="sr-only">Toggle Details</span>
-                  <ChevronsUpDown className="h-4 w-4" />
-                </Button>
+                 <Collapsible open={openRows[tx.blockNumber] || false} onOpenChange={() => toggleRow(tx.blockNumber)}>
+                    <CollapsibleTrigger asChild>
+                        <Button variant="ghost" size="sm">
+                            <span className="sr-only">Toggle Details</span>
+                            <ChevronsUpDown className="h-4 w-4" />
+                        </Button>
+                    </CollapsibleTrigger>
+                </Collapsible>
               </TableCell>
             </TableRow>
-            {openRows[tx.blockNumber] && (
-              <TableRow>
-                  <TableCell colSpan={5} className="p-0">
-                      <div className="p-4 bg-muted/50">
-                          <h4 className="font-semibold mb-2">Transaction Data:</h4>
-                          <JsonViewer data={tx.data} />
-                      </div>
-                  </TableCell>
-              </TableRow>
-            )}
+            <CollapsibleContent asChild>
+                <TableRow>
+                    <TableCell colSpan={5} className="p-0">
+                        {openRows[tx.blockNumber] && (
+                            <div className="p-4 bg-muted/50">
+                                <h4 className="font-semibold mb-2">Transaction Data:</h4>
+                                <JsonViewer data={tx.data} />
+                            </div>
+                        )}
+                    </TableCell>
+                </TableRow>
+            </CollapsibleContent>
           </React.Fragment>
         ))}
       </TableBody>
