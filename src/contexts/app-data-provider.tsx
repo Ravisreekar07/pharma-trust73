@@ -124,9 +124,24 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         const nextLocationIndex = (currentLocationIndex + 1) % locations.length;
         updatedShipment.location = locations[nextLocationIndex];
 
-        updatedShipment.temperature = parseFloat((updatedShipment.temperature + (Math.random() - 0.5) * 2).toFixed(1));
+        // Simulate temperature correction
+        const tempIsTooHigh = updatedShipment.temperature > updatedShipment.idealTemperatureRange.max;
+        const tempIsTooLow = updatedShipment.temperature < updatedShipment.idealTemperatureRange.min;
+
+        if (tempIsTooHigh) {
+            // Apply "coolant"
+            updatedShipment.temperature = parseFloat((updatedShipment.temperature - Math.random() * 1.5).toFixed(1));
+        } else if (tempIsTooLow) {
+            // Apply "heating agent"
+            updatedShipment.temperature = parseFloat((updatedShipment.temperature + Math.random() * 1.5).toFixed(1));
+        } else {
+            // Normal fluctuation
+            updatedShipment.temperature = parseFloat((updatedShipment.temperature + (Math.random() - 0.5) * 2).toFixed(1));
+        }
+
         updatedShipment.humidity = parseFloat((updatedShipment.humidity + (Math.random() - 0.5) * 5).toFixed(1));
         
+        // Clamp values to reasonable limits
         if (updatedShipment.temperature > 40) updatedShipment.temperature = 40;
         if (updatedShipment.temperature < -10) updatedShipment.temperature = -10;
         if (updatedShipment.humidity > 100) updatedShipment.humidity = 100;
@@ -138,7 +153,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         if (tempOutOfRange || humidityOutOfRange) {
           updatedShipment.status = 'Alert';
         } else if (updatedShipment.status === 'Alert') {
-          updatedShipment.status = 'In-Transit';
+          updatedShipment.status = 'In-Transit'; // Return to normal status after correction
         }
 
         updatedShipment.lastUpdate = new Date().toISOString();
