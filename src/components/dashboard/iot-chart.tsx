@@ -1,21 +1,21 @@
+
 'use client';
 
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
+import type { Shipment } from '@/lib/types';
 
-const data = [
-  { name: 'S001', temp: 18, humidity: 55 },
-  { name: 'S002', temp: 20, humidity: 60 },
-  { name: 'S003', temp: 28, humidity: 70 },
-  { name: 'S004', temp: 22, humidity: 58 },
-  { name: 'S005', temp: 21, humidity: 62 },
-  { name: 'S006', temp: 19, humidity: 59 },
-  { name: 'S007', temp: 25, humidity: 65 },
-];
+export function IotChart({ shipments }: { shipments: Shipment[] }) {
+    const chartData = shipments
+        .filter(s => s.status !== 'Delivered')
+        .map(s => ({
+            name: s.id,
+            temp: s.temperature,
+            humidity: s.humidity,
+        }));
 
-export function IotChart() {
   return (
     <ResponsiveContainer width="100%" height={350}>
-      <BarChart data={data}>
+      <BarChart data={chartData}>
         <XAxis
           dataKey="name"
           stroke="hsl(var(--muted-foreground))"

@@ -1,3 +1,5 @@
+
+'use client';
 import { Truck, AlertTriangle, CheckCircle, Map } from 'lucide-react';
 import {
   Card,
@@ -8,11 +10,12 @@ import {
 } from '@/components/ui/card';
 import { OverviewCard } from './overview-card';
 import { ShipmentsTable } from './shipments-table';
-import { shipments } from '@/lib/data';
 import { IotChart } from './iot-chart';
 import { Button } from '../ui/button';
+import { useAppData } from '@/contexts/app-data-provider';
 
 export function DistributorDashboard() {
+  const { shipments } = useAppData();
   return (
     <div className="space-y-4">
        <div className="flex items-center justify-between">
@@ -54,7 +57,7 @@ export function DistributorDashboard() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <IotChart />
+            <IotChart shipments={shipments} />
           </CardContent>
         </Card>
         <Card className="lg:col-span-4">

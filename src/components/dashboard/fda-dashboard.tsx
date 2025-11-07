@@ -1,4 +1,6 @@
 
+'use client';
+
 import { FileCheck, AlertTriangle, Truck, CheckCircle, Cpu, Blocks } from 'lucide-react';
 import {
   Card,
@@ -9,11 +11,13 @@ import {
 } from '@/components/ui/card';
 import { OverviewCard } from './overview-card';
 import { ShipmentsTable } from './shipments-table';
-import { shipments, blockchain } from '@/lib/data';
+import { blockchain } from '@/lib/data';
 import { IotChart } from './iot-chart';
 import { BlockchainLedger } from './blockchain-ledger';
+import { useAppData } from '@/contexts/app-data-provider';
 
 export function FdaDashboard() {
+  const { shipments } = useAppData();
   return (
     <div className="space-y-4">
        <h1 className="text-2xl font-bold tracking-tight font-headline">FDA Regulator Dashboard</h1>
@@ -66,7 +70,7 @@ export function FdaDashboard() {
                 </CardDescription>
             </CardHeader>
             <CardContent>
-                <IotChart />
+                <IotChart shipments={shipments} />
             </CardContent>
         </Card>
       </div>
